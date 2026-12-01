@@ -1,0 +1,7 @@
+weather_group,wx_index_prev_day,wx_emb_1,wx_emb_2,training_days
+dry,0,0.406033,-0.557786,711
+recent_precip,1,0.473784,-0.455182,237
+fog,2,0.442937,-0.483223,23
+rain,3,0.485508,-0.445297,477
+snow,4,0.489031,-0.478431,22
+showers_thunder,5,0.456186,-0.512284,22

@@ -2,6 +2,20 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-01: One-hot encoding of the product group
+
+**Canvas block:** [7 (data decisions)](CANVAS.md#7-data-decisions-)
+
+**Decision:** `Warengruppe` is one-hot encoded into six 0/1 columns (`group_1_bread` … `group_6_seasonal_bread`). The six categories are fixed from the dataset documentation, so all columns exist in every slice of the data. See `0_DataPreparation/marco-products.ipynb`.
+
+**Reason:** The codes 1–6 are labels without order or distance. One-hot encoding lets a model learn a separate effect per group. The notebook checks that row counts and turnover per group are unchanged.
+
+**Alternatives considered:** Using the code as a number, rejected because it implies a meaningless order. A learned embedding (a few numbers per group, learned during training) could be tried later, once a neural network is trained. It could reflect that some groups are similar, and that customers may switch to another group when their preferred product is sold out.
+
+**Decided by:** Marco (feature owner).
+
+**Leakage review:** None. The product group is known at closing time, and the category list is fixed in advance rather than learned from the data.
+
 ## 2026-11-27: Feature and product group ownership
 
 **Canvas blocks:** [6 (known in advance)](CANVAS.md#6-known-in-advance-) and [7 (data decisions)](CANVAS.md#7-data-decisions-)

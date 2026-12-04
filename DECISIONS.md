@@ -2,6 +2,14 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-04: Next-day analysis plan checkpoints and model order
+
+**Decision:** The team confirmed the six checkpoints. Start with a raw sales model that includes turnover through today's closing time, then add weekday and Schleswig-Holstein public and school holidays. Estimate seasonal bread offer periods from comparable times in earlier years. Defer the Kaggle variant.
+
+**Provisional evaluation rule:** Compare on shared coverage with the seven-day baseline and require lower validation daily-total MAE. Report MAPE alongside MAE. Shared coverage avoids introducing a second baseline rule, and MAE expresses forecast error in turnover. Daily-total eligibility and MAPE handling if actuals can be zero remain open, as do the exact seasonal bread rule and the holiday sources.
+
+**Reference:** [Next-day analysis plan](issues/plan-next-day-turnover.md)
+
 ## 2026-12-01: One-hot encoding of the product group
 
 **Canvas block:** [7 (data decisions)](CANVAS.md#7-data-decisions-)

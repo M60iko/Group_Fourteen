@@ -36,7 +36,7 @@
 <!-- Metric(s), the baseline to beat, what is good enough to act on. Which errors are worse than others? -->
 - **Metrics:** MAPE and the mean absolute error in turnover (MAE), each per product group and for the daily total of all groups. Always reported on validation data, next to the training score.
 - **Baseline to beat:** same weekday of the previous week (current practice).
-- **Good enough:** the model must beat the baseline at least on the daily total of all groups. The goal is to beat it in every product group; groups where it does not are reported openly.
+- **Good enough:** provisionally require lower validation MAE than the baseline on eligible daily totals. Report MAPE alongside MAE and report results for every product group. The [analysis plan](issues/plan-next-day-turnover.md#baseline-and-success) specifies shared scoring coverage.
 - **Costly errors:** baking too much and too little are treated as equally bad for now, because there is no cost data. Open question for the client.
 - **Split:** training 01.07.2013 – 31.07.2017, validation 01.08.2017 – 31.07.2018, test = Kaggle file. No training date after the start of validation.
 - **Variants:** the next-day forecast is the main evaluation. The Kaggle forecast is evaluated separately, without recent sales.
@@ -57,19 +57,20 @@
 - **Kiel Week:** the available data indicates whether Kiel Week is taking place on each historical date. Using tomorrow's flag requires confirming that it is available at closing time.
 - **Product group:** use the requested `Warengruppe`, which is known before forecasting. For group 6, use offer status known at closing time to decide whether to forecast. Historical offer status still needs a source or a team-approved rule.
 - **Weather and temperature:** use today's observed conditions and temperature available at closing time. Tomorrow's forecast is unavailable.
-- **Sales history:** sales through closing time are available for the next-day variant, including the same-weekday baseline.
+- **Sales history:** include today's closing turnover in the raw sales model. The same-weekday baseline also uses sales available by closing time. See the [analysis plan](issues/plan-next-day-turnover.md#data-and-known-in-advance).
 - **Not known (leakage):** tomorrow's sales of any group, and anything computed from them (unshifted rolling means, totals that include tomorrow).
 - **Kaggle variant:** no sales after 31.07.2018 are known, so recent sales cannot be features.
 
 ### 7. Data decisions 👤
 <!-- Joins, missing values, encodings, exclusions, each with a reason. Link the entries in DECISIONS.md. -->
 - **Agreed:** use the date split in block 4, forecast seasonal bread only when offered, use today's observed weather, and use Schleswig-Holstein as the holiday scope. Feature builders and product group owners are in the [decision log](DECISIONS.md#2026-11-27-feature-and-product-group-ownership).
-- **Proposed for approval:** preserve sales row coverage by joining weather on the day before the forecast date. Join the Kiel Week flag on the forecast date if its availability at closing time is confirmed.
-- **Open:** holiday sources, historical offer status, absent sales and daily-total coverage, weather gaps and encoding, baseline fallback, and Kaggle external-data availability. See the [data fact sheet](docs/data-fact-sheet.md#open-decisions-and-proposed-checks) for profiling results.
+- **Model order:** start with raw sales, then add weekday and Schleswig-Holstein public and school holidays. Seasonal bread offer status will use comparable periods in earlier years. The exact rule remains open. Weather, Kiel Week, inflation, and the Kaggle variant are deferred. See the [analysis plan](issues/plan-next-day-turnover.md#hypotheses).
+- **Open:** holiday sources, the exact seasonal bread offer rule, absent sales and daily-total eligibility, and MAPE handling if actual turnover can be zero. See the [data fact sheet](docs/data-fact-sheet.md#open-decisions-and-proposed-checks) for profiling results.
 - **Leakage check for implementation:** fit any learned imputations, scalers or encoders on training data only. Any weather gap handling must use information available at the cutoff. Keep future turnover and any aggregates that include it out of the inputs.
 
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->
+- [Confirmed analysis plan checkpoints](issues/plan-next-day-turnover.md#checkpoints) and [existing checks](checks/).
 
 ---
 

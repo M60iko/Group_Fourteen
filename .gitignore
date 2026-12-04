@@ -15,3 +15,6 @@ Thumbs.db
 
 .agents/
 
+# External data (Kaggle competitions, downloaded datasets)
+external_data/
+

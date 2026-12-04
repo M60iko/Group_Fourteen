@@ -13,6 +13,7 @@ Team Cinnamon: Marco, Aia, Maria, Rebecca.
 - Sales, weather and Kiel Week data: see the [dataset documentation](https://github.com/opencampus-sh/intro-to-data-science-and-ml/blob/main/data/bakery/README.md). Load the files from `https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/main/data/bakery/`.
 - Additional data sources:
   - Inflation in Germany: Eurostat HICP, dataset `prc_hicp_midx` (monthly, index 2015 = 100), series all items (`CP00`) and bread and cereals (`CP0111`), 01/2012 – 07/2019. Downloaded by `0_DataPreparation/inflation_germany.ipynb` into `0_DataPreparation/inflation_germany_monthly.csv`. Variables: `hicp_all_items`, `hicp_bread_cereals`, `inflation_all_items_pct`, `inflation_bread_cereals_pct`. A sales day may only use the value of an earlier month (see canvas block 6).
+  - Kaggle Bakery Sales Prediction (Winter 2026-27): Competition dataset available at https://www.kaggle.com/competitions/bakery-sales-prediction-winter-2026-27/data. Contains train data (July 2013 - July 2018), test data (August 2018 - July 2019), weather data, and Kiel Week indicator. Downloaded and extracted to `external_data/`. See `0_DataPreparation/kaggle-bakery-sales-prediction.ipynb` for details. Key files: `train.csv` (6,380 rows), `test.csv` (1,736 rows, sales to predict), `wetter.csv` (weather features), `kiwo.csv` (Kiel Week dates)."
   - [further sources with link and the variables created from them]
 
 ## Conventions

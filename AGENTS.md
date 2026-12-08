@@ -4,7 +4,7 @@ This file tells coding agents (Claude Code, Codex, Cursor, …) what this projec
 
 ## Team
 
-Team Cinnamon: Marco, Aia, Maria, Rebecca.
+Team Cinnamon: Aia, Maria, Rebecca. Marco left the group in December 2026; his contribution is the product group encoding (`0_DataPreparation/marco-products.ipynb`).
 
 [Who is responsible for what, e.g. data preparation, baseline model, neural network, presentation.]
 
@@ -22,7 +22,7 @@ Team Cinnamon: Marco, Aia, Maria, Rebecca.
 - Data folder: `external_data/` for all Kaggle files (git-ignored; each team member downloads them once). Decided 2026-12-08.
 - Test data: `external_data/test.csv` (local only; do not commit): columns `id`, `Datum`, `Warengruppe`; 1,830 rows from 01.08.2018 to 30.07.2019 (355 dates).
 - Rows per product group: 1 Bread 355, 2 Rolls 355, 3 Croissants 355, 4 Confectionery 354, 5 Cakes 355, 6 Seasonal bread 56 (01.11. – 28.12.2018). Like the sales file, there are only rows for days with sales; 9 dates have no row at all (e.g. 25/26.12.2018, 01.01.2019).
-- ID format (checked): `YYMMDD` + product group, 7 digits, e.g. `1808011` = 01.08.2018, bread. The 9-digit example on the competition page does not match the files.
+- ID format (checked): `YYMMDD` + product group, 7 digits, e.g. `1808011` = 01.08.2018, bread. The example on the competition page (`201808011`) writes the year with four digits (`YYYYMMDD` + group); the files use two digits, so follow the files.
 - Weather: 13 test dates have no weather row for the day before; the merged file fills them from earlier days only and flags them (open decision D8).
 - The test year has no sales, so a submission model cannot use recent sales (lags). The competition page suggests as a baseline "the average sales per product category, weekday and month"; every later model should beat it.
 

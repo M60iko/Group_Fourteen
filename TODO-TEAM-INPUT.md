@@ -16,7 +16,8 @@ Catch-up through week 5 was done by the agent on 2026-12-08. The items below can
 | D7 | Is tomorrow's **Kiel Week** flag known at closing time? | Aia + team | Open in canvas. Informal rule: compare with the time when Kiel Week usually takes place (last two weeks in June). |
 | D8 | **Weather gaps** (3 sales days without weather, blank weather codes) | Rebecca + team | Open in canvas; proposal in [feature-weather-rebecca.md](docs/feature-weather-rebecca.md). Also needed for the 13 test days without weather (every Kaggle ID needs a forecast). |
 | D9 | **Inflation**: feature or deflator, which series, one- or two-month lag | Maria + team | Open in canvas. `DECISIONS.md` (2026-11-20) mentions a one-month delay, Marco's notebook uses two months. |
-| D11 | **Baseline for the Kaggle variant** | whole team | Our baseline (same weekday last week) is impossible in the test year (no sales). The competition page suggests "the average sales per product category, weekday and month"; every later Kaggle model should beat it. Needs a card. |
+| D11 | **Baseline and first model for the Kaggle variant** | whole team | Our baseline (same weekday last week) is impossible in the test year (no sales). Dry run on the validation year ([notebook](2_BaselineModel/rebecca-kaggle-baseline-ideas.ipynb)), MAPE over all rows: competition suggestion (mean per group × weekday × month) 22.0 %, same weekday one year earlier 22.7 %, median of that weekday ± 2 weeks 18.8 %, linear regression with calendar + holidays + Kiel Week 18.2 %. Suggestion: the competition's mean as the Kaggle baseline card, the median one year earlier and the calendar regression as the next cards. |
+| D12 | **Marco has left the group**: who takes over product group 3 (croissants) and the product group feature? | Aia, Maria, Rebecca | Ownership table in `DECISIONS.md` (2026-11-27). Marco's notebook `marco-products.ipynb` was checked on 2026-12-08: it runs and is correct. |
 | D10 | Is over-baking or under-baking more costly? How to use the forecast during shocks such as lockdowns? | team with the client | Both errors were weighted equally; see D0. |
 
 ## 2. Only you can do (accounts and access)
@@ -37,10 +38,10 @@ Catch-up through week 5 was done by the agent on 2026-12-08. The items below can
 
 Fixed by the agent: weather wording in `docs/data-fact-sheet.md` (now: weather of the day before, as in canvas block 6), superseded notes in `DECISIONS.md`, the stray quote in `AGENTS.md`, one Kaggle data folder.
 
-Still open (in notebooks of individual members, so not changed by the agent):
+Still open (in notebooks of individual members, so not changed by the agent; Maria to decide whether the agent may fix hers):
 
-- [ ] `1_DatasetCharacteristics/m60iko-time-series.ipynb` (Marco) fills days without a sales row with 0 ("91 days with zero sales" for confectionery). The course documentation warns against this, the other notebooks leave these days empty, and MAPE cannot handle 0.
-- [ ] `0_DataPreparation/kaggle-bakery-sales-prediction.ipynb` (Marco): wrong row counts (says 6,380 / 1,736 / ~100; the files have 9,334 / 1,830 / 72) and the note "Kaggle train is a subset" (it is identical to the course data), and `dwd_kiel_holtenau_daily.csv` / `aia-holidaysDE.csv` are called "the course's processed files", but they are our own files.
+- [ ] `1_DatasetCharacteristics/m60iko-time-series.ipynb` (Maria, Git name M60iko) fills days without a sales row with 0 ("91 days with zero sales" for confectionery). The course documentation warns against this, the other notebooks leave these days empty, and MAPE cannot handle 0.
+- [ ] `0_DataPreparation/kaggle-bakery-sales-prediction.ipynb` (Maria, Git name M60iko): wrong row counts (says 6,380 / 1,736 / ~100; the files have 9,334 / 1,830 / 72) and the note "Kaggle train is a subset" (it is identical to the course data), and `dwd_kiel_holtenau_daily.csv` / `aia-holidaysDE.csv` are called "the course's processed files", but they are our own files.
 - [ ] `1_DatasetCharacteristics/aia-rolls-time-series.ipynb` (Aia) writes "EUR"; the source does not state the currency.
 - [ ] `1_DatasetCharacteristics/rebecca-temperature-bread-monthend.ipynb` (Rebecca) says "133 units of bread turnover"; it is turnover, not units.
 - [ ] Canvas block 5 lists only inflation; sales, weather and Kiel Week and a link to the data fact sheet are missing.

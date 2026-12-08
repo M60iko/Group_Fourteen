@@ -2,6 +2,14 @@
 
 One entry per run that counts. Never delete entries; mark superseded ones.
 
+## 2026-12-08: Exploratory, Kaggle variant dry run (no card yet)
+**Change vs. previous best:** not a card; compares simple first models for the Kaggle variant (decision D11). [Notebook](../2_BaselineModel/rebecca-kaggle-baseline-ideas.ipynb).
+**Data / features:** each method forecasts the whole validation year using only sales up to 2017-07-31 (as on Kaggle); every row gets a forecast, gaps filled with the mean per group × weekday × month.
+**Validation result (MAPE over all 1,841 rows):** A mean per group × weekday × month, all years (Kaggle suggestion) 22.0 % · B same, last training year 20.5 % · C same weekday one year earlier (D−364) 22.7 % · D mean of D−364 ± 2 weeks 19.3 % · E median of those 5 days 18.8 % · F E × growth factor 18.8 % · G linear regression with calendar, holidays, Kiel Week and trend 18.2 %. Seasonal bread 47 – 60 % in every method.
+**Checks:** none specific (exploratory); all project checks passing.
+**Verdict:** input for D11. Several methods were tried on the validation year, so differences below about 1 point are not reliable.
+**Commit:** see git history ("Feature relevance and Kaggle baseline ideas")
+
 ## 2026-12-08: Card 1 re-scored with the new criterion (MAPE over all rows)
 **Change vs. previous best:** no change to the forecast; the success criterion changed from daily-total MAE to the MAPE over all scored rows ([decision](../DECISIONS.md#2026-12-08-success-criterion-is-the-mape-over-all-rows)). The notebook now also writes the segment `all rows`.
 **Data / features:** as in the entry below.

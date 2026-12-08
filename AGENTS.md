@@ -16,6 +16,39 @@ Team Cinnamon: Marco, Aia, Maria, Rebecca.
   - Kaggle Bakery Sales Prediction (Winter 2026-27): Competition dataset available at https://www.kaggle.com/competitions/bakery-sales-prediction-winter-2026-27/data. Contains train data (July 2013 - July 2018), test data (August 2018 - July 2019), weather data, and Kiel Week indicator. Downloaded and extracted to `external_data/`. See `0_DataPreparation/kaggle-bakery-sales-prediction.ipynb` for details. Key files: `train.csv` (6,380 rows), `test.csv` (1,736 rows, sales to predict), `wetter.csv` (weather features), `kiwo.csv` (Kiel Week dates)."
   - [further sources with link and the variables created from them]
 
+## Kaggle Competition
+
+- Competition: Bakery Sales Prediction (Winter 2026-27).
+- Test data: `kaggle/data/test.csv` (local only; do not commit).
+- Submission template: `kaggle/data/sample_submission.csv` (local only; do not commit).
+
+### Evaluation Metric
+
+- Metric: Mean Absolute Percentage Error (MAPE).
+- Formula: `MAPE = (100 / n) × Σ |(y_i - ŷ_i) / y_i|`.
+- `y_i`: actual sales (`umsatz`).
+- `ŷ_i`: predicted sales.
+- `n`: number of observations.
+- Lower MAPE indicates better forecast accuracy.
+
+### Submission Format
+
+- File format: CSV with a header.
+- Required columns, in this order: `id, umsatz`.
+- `id`: test observation identifier.
+- `umsatz`: predicted sales value.
+- One prediction must be provided for every ID in the test set.
+- Preserve the original test IDs.
+
+Example:
+
+```csv
+id,umsatz
+201808011,0.0
+201808012,0.0
+201808013,0.0
+```
+
 ## Conventions
 
 - Environment: managed with **uv**. Install with `uv sync`; add packages only with `uv add <package>` (never `pip install`), and commit `pyproject.toml` and `uv.lock`.

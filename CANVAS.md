@@ -83,7 +83,8 @@
   1. [End-to-end baseline](issues/01-end-to-end-baseline.md): done 2026-12-08. **Validation MAPE over all rows 22.0 %** (criterion); daily total MAPE 12.9 %, MAE 130.8. See the [log](experiments/LOG.md).
   2. [Raw sales model](issues/02-raw-sales-model.md): linear regression (decided 2026-12-08); next card.
   3. [Weekday and holidays](issues/03-weekday-and-holidays.md): draft, blocked by card 2 and approved holiday sources.
-- **Best so far:** the baseline itself (card 1).
+  4. [Kaggle baseline](issues/04-kaggle-baseline.md): done 2026-12-08. Mean per group × weekday × month; dry run on the validation year: **MAPE over all rows 22.0 %**. Submission file local in `external_data/submissions/`.
+- **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: card 4 (22.0 %, dry run).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

@@ -24,7 +24,7 @@ Catch-up through week 5 was done by the agent on 2026-12-08. The items below can
 
 - [x] **Kaggle test data (week 5 task)**: done 2026-12-08. Files in `external_data/` (moved there from the repo root, where Git would have picked them up), checked and merged with weather and Kiel Week in [`rebecca-kaggle-test-merge.ipynb`](0_DataPreparation/rebecca-kaggle-test-merge.ipynb). Everyone else: download the Kaggle files into `external_data/` yourself, then the notebook and `checks/test_kaggle_test_merge.py` run on your laptop too (without the files the checks are skipped).
 - [x] **Kaggle facts in `AGENTS.md`**: verified against the files. IDs have 7 digits and the template column is `Umsatz` (capital U), unlike the example on the competition page. `test.csv` has 1,830 rows, `train.csv` 9,334, `kiwo.csv` 72.
-- [ ] **Upload the first submission** `external_data/submissions/cardK01_kaggle_baseline.csv` on the competition page (*Submit Prediction*) and note the public score in `experiments/LOG.md` (K1 entry).
+- [x] **Upload the first submission** (done 2026-12-08: public score 0.19512 = MAPE 19.5 %) `external_data/submissions/cardK01_kaggle_baseline.csv` on the competition page (*Submit Prediction*) and note the public score in `experiments/LOG.md` (K1 entry).
 - [ ] **Exact closing date** of the competition (the page says "a month to go" on 2026-12-08): add it to `AGENTS.md`.
 - [ ] Not checkable in the repo: everyone has a Kaggle account, the team is confirmed on EduHub with all members as authors, and the week 4–5 videos have been watched.
 

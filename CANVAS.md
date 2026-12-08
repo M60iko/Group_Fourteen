@@ -85,7 +85,7 @@
   3. [Weekday and holidays](issues/03-weekday-and-holidays.md): draft, blocked by card 2 and approved holiday sources.
 - **Kaggle track** (own numbering):
   - K1 [Kaggle baseline](issues/K01-kaggle-baseline.md): done 2026-12-08. Mean per group × weekday × month; dry run on the validation year: **MAPE over all rows 22.0 %**. Submission file local in `external_data/submissions/`.
-- **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: K1 (22.0 %, dry run).
+- **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: K1 (22.0 %, dry run; Kaggle public score 0.19512).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

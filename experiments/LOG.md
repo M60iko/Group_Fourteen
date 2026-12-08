@@ -9,7 +9,7 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Config / seed(s):** deterministic.
 **Validation result (dry run):** **MAPE over all rows 22.0 %** (MAE 37.4).
 **By segment (MAPE):** Bread 19.9 % · Rolls 18.9 % · Croissants 21.0 % · Confectionery 25.7 % · Cakes 19.7 % · Seasonal bread 54.3 %. Largest errors: seasonal bread at the start of its season, two days in late May 2018 (24 and 28 May, confectionery, far below normal; no holiday, cause unknown), New Year's Eve, Easter Monday, and Sundays in February (confectionery forecast too high, because the carnival peak raises the February mean).
-**Kaggle public leaderboard:** not yet uploaded (file `external_data/submissions/cardK01_kaggle_baseline.csv`, local only).
+**Kaggle public leaderboard:** 0.19512 (= MAPE 19.5 %, uploaded 2026-12-08 by Rebecca; file `external_data/submissions/cardK01_kaggle_baseline.csv`, local only). The public score covers only part of the test year; better than the dry run (22.0 %), which is plausible because the submission model also learned from the validation year.
 **Checks:** all passing (42), including `checks/test_cardK01_kaggle_baseline.py`.
 **Verdict:** adopt as the Kaggle reference (team to confirm).
 **Commit:** see git history ("Card 4 Kaggle baseline")

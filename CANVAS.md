@@ -71,6 +71,7 @@
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->
 - [Confirmed analysis plan checkpoints](issues/plan-next-day-turnover.md#checkpoints) and [existing checks](checks/).
+- Card 1 adds `checks/test_card01_baseline.py`: split sizes and boundaries vs. the data fact sheet, every forecast vs. the raw turnover seven days earlier (looked up by ID), and all scores re-computed from the raw file.
 
 ---
 
@@ -78,6 +79,11 @@
 
 ### 9. Experiments 🤖
 <!-- Experiment cards and their status; best result so far vs. baseline. Link experiments/LOG.md. -->
+- **Cards** (drafted from the analysis plan; order and granularity to be approved by the team):
+  1. [End-to-end baseline](issues/01-end-to-end-baseline.md): done 2026-12-08. Validation daily total MAE 130.8, MAPE 12.9 % (provisional eligibility rule). See the [log](experiments/LOG.md).
+  2. [Raw sales model](issues/02-raw-sales-model.md): draft, blocked by card 1 and the choice of model type.
+  3. [Weekday and holidays](issues/03-weekday-and-holidays.md): draft, blocked by card 2 and approved holiday sources.
+- **Best so far:** the baseline itself (card 1).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

@@ -20,6 +20,10 @@ Regression
     -   **Cake** (5): [XX]%
     -   **Seasonal Bread** (6): [XX]%
 
+### Data split and fair evaluation
+
+The forecast is made at closing time for the next day, so the data is split by date, never at random: training 01.07.2013 – 31.07.2017 (7,493 rows), validation 01.08.2017 – 31.07.2018 (1,841 rows), and the Kaggle test year 01.08.2018 – 31.07.2019, which is used once for the final submission ([decision log](DECISIONS.md)). Models are compared on validation data only, against the baseline "same product group, same weekday one week earlier", and always on the same rows and days: rows without a seven-day match are not scored. The checks in `checks/` (run with `uv run pytest checks`) compare the pipeline with sources it does not compute itself: the row count and keys of the raw sales file, the split boundaries and row counts from the [data fact sheet](docs/data-fact-sheet.md), every baseline value against the raw turnover seven days earlier looked up by ID, and all reported scores re-computed from the raw file. Features may only use information known at closing time ([canvas block 6](CANVAS.md#6-known-in-advance-)), and anything learned from data (scalers, encoders, imputations) is fitted on training rows only.
+
 ## Documentation
 
 1.  [**Data Import and Preparation**](0_DataPreparation/)

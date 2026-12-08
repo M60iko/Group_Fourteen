@@ -1,1 +1,8 @@
 # Baseline Model
+
+| Notebook | What it does |
+|---|---|
+| [card01_end_to_end_baseline.ipynb](card01_end_to_end_baseline.ipynb) | Experiment card 1: the reference forecast "same product group, same weekday last week", scored on training and validation data. Writes `outputs/card01_predictions.csv` and `outputs/card01_scores.csv`; checked by `checks/test_card01_baseline.py`. |
+| [first_next_day_forecast.ipynb](first_next_day_forecast.ipynb) | First linear regression with weekday, product group and prior-day temperature (exploratory; not yet an approved experiment card). |
+
+Validation result of the baseline (card 1): daily total MAE 130.8, MAPE 12.9 %. Per group and details in the [experiment log](../experiments/LOG.md).

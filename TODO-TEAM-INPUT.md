@@ -32,7 +32,7 @@ Catch-up through week 5 was done by the agent on 2026-12-08. The items below can
 
 ## 4. Housekeeping
 
-- [ ] **Commit and push** (driver), after the review. Nothing has been committed. `uv run pytest checks` → 30 passed.
+- [ ] **Push** (driver), after the review. Committed locally on Rebecca's laptop in 29a9ca0, not pushed yet. `uv run pytest checks` → 30 passed.
 - [ ] Two uncommitted notebook changes were already on Rebecca's laptop: a kernel name in `inflation_germany.ipynb`, and a fix in `kaggle-bakery-sales-prediction.ipynb` (the committed version has a markdown line without quotes, which makes the file invalid JSON). Commit the fix.
 - [ ] `issues/plan-next-day-forecast.md` (Rebecca's old draft plan, never committed) is superseded by `issues/plan-next-day-turnover.md`. Keep it or delete it?
 - [ ] Still placeholders: team roles in `AGENTS.md` and the cover image and additional data sources in `README.md`.

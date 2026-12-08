@@ -12,7 +12,7 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Checks:** all passing (30), including the new `checks/test_card01_baseline.py`.
 **Verdict:** proposed: adopt as the reference score for later cards (team to confirm, see review below).
 **Review (`/review-results`, 2026-12-08):** Validity: checks compare with the raw file by ID, the fact-sheet row counts and the split definition; no learned parameters, so no preprocessing leakage; validation data only; one validation year, so differences of a few MAE points between later models are within normal year-to-year variation. *Note:* 37 of the 42 unscored validation rows fall exactly one week after a day without any sales (holiday closures), the other 5 are seasonal bread at the start of its season; there the rule gives no value at all; scoring later models on the same rows keeps the comparison fair but hides that gap. Question: answers the reference part of Q-a; the daily-total rule must be decided before the score is reported to the operations manager. Recommendation: accept as reference.
-**Commit:** not yet committed
+**Commit:** 29a9ca0
 
 <!--
 ## YYYY-MM-DD: <card id> <short title>

@@ -6,7 +6,7 @@ Newest first. One entry per decision taken at a stop point.
 
 **Canvas block:** [4 (success)](CANVAS.md#4-success-), [9 (experiments)](CANVAS.md#9-experiments-)
 
-**Decision:** The Kaggle variant gets its own baseline, the one suggested on the competition page: the mean turnover per product group, weekday and month over all known years ([card 4](issues/04-kaggle-baseline.md)). Every later Kaggle model must beat its dry-run MAPE over all rows on the validation year (22.0 %). Next Kaggle cards: the median of the same weekday ± 2 weeks one year earlier, then a linear regression with calendar, holidays, Kiel Week and trend.
+**Decision:** The Kaggle variant gets its own baseline, the one suggested on the competition page: the mean turnover per product group, weekday and month over all known years ([Kaggle card K1](issues/K01-kaggle-baseline.md)). Every later Kaggle model must beat its dry-run MAPE over all rows on the validation year (22.0 %). Next Kaggle cards: the median of the same weekday ± 2 weeks one year earlier, then a linear regression with calendar, holidays, Kiel Week and trend.
 
 **Reason:** The next-day baseline (same weekday last week) needs recent sales, which the test year does not have. The competition asks that every later model beats this baseline.
 

@@ -16,7 +16,7 @@ Catch-up through week 5 was done by the agent on 2026-12-08. The items below can
 | D7 | Is tomorrow's **Kiel Week** flag known at closing time? | Aia + team | Open in canvas. Informal rule: compare with the time when Kiel Week usually takes place (last two weeks in June). |
 | D8 | **Weather gaps** (3 sales days without weather, blank weather codes) | Rebecca + team | Open in canvas; proposal in [feature-weather-rebecca.md](docs/feature-weather-rebecca.md). Also needed for the 13 test days without weather (every Kaggle ID needs a forecast). |
 | D9 | **Inflation**: feature or deflator, which series, one- or two-month lag | Maria + team | Open in canvas. `DECISIONS.md` (2026-11-20) mentions a one-month delay, Marco's notebook uses two months. |
-| ~~D11~~ | ~~Baseline for the Kaggle variant~~ | – | Done 2026-12-08: mean per group × weekday × month ([card 4](issues/04-kaggle-baseline.md), dry run 22.0 %); Rebecca, team to confirm. Next Kaggle cards: median one year earlier, calendar regression. |
+| ~~D11~~ | ~~Baseline for the Kaggle variant~~ | – | Done 2026-12-08: mean per group × weekday × month ([Kaggle card K1](issues/K01-kaggle-baseline.md), dry run 22.0 %); Rebecca, team to confirm. Next Kaggle cards: median one year earlier, calendar regression. |
 | D12 | **Marco has left the group**: who takes over product group 3 (croissants) and the product group feature? | Aia, Maria, Rebecca | Ownership table in `DECISIONS.md` (2026-11-27). Marco's notebook `marco-products.ipynb` was checked on 2026-12-08: it runs and is correct. |
 | D10 | Is over-baking or under-baking more costly? How to use the forecast during shocks such as lockdowns? | team with the client | Both errors were weighted equally; see D0. |
 
@@ -24,7 +24,7 @@ Catch-up through week 5 was done by the agent on 2026-12-08. The items below can
 
 - [x] **Kaggle test data (week 5 task)**: done 2026-12-08. Files in `external_data/` (moved there from the repo root, where Git would have picked them up), checked and merged with weather and Kiel Week in [`rebecca-kaggle-test-merge.ipynb`](0_DataPreparation/rebecca-kaggle-test-merge.ipynb). Everyone else: download the Kaggle files into `external_data/` yourself, then the notebook and `checks/test_kaggle_test_merge.py` run on your laptop too (without the files the checks are skipped).
 - [x] **Kaggle facts in `AGENTS.md`**: verified against the files. IDs have 7 digits and the template column is `Umsatz` (capital U), unlike the example on the competition page. `test.csv` has 1,830 rows, `train.csv` 9,334, `kiwo.csv` 72.
-- [ ] **Upload the first submission** `external_data/submissions/card04_kaggle_baseline.csv` on the competition page (*Submit Prediction*) and note the public score in `experiments/LOG.md` (card 4 entry).
+- [ ] **Upload the first submission** `external_data/submissions/cardK01_kaggle_baseline.csv` on the competition page (*Submit Prediction*) and note the public score in `experiments/LOG.md` (K1 entry).
 - [ ] **Exact closing date** of the competition (the page says "a month to go" on 2026-12-08): add it to `AGENTS.md`.
 - [ ] Not checkable in the repo: everyone has a Kaggle account, the team is confirmed on EduHub with all members as authors, and the week 4–5 videos have been watched.
 

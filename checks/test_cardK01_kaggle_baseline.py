@@ -1,8 +1,8 @@
-"""Checks for experiment card 4: the Kaggle baseline (mean per group x weekday x month).
+"""Checks for Kaggle card K1: the Kaggle baseline (mean per group x weekday x month).
 
-Notebook: 2_BaselineModel/card04_kaggle_baseline.ipynb. It writes
-- outputs/card04_predictions.csv and outputs/card04_scores.csv (dry run on the validation year)
-- external_data/submissions/card04_kaggle_baseline.csv (local only, not in Git)
+Notebook: 2_BaselineModel/cardK01_kaggle_baseline.ipynb. It writes
+- outputs/cardK01_predictions.csv and outputs/cardK01_scores.csv (dry run on the validation year)
+- external_data/submissions/cardK01_kaggle_baseline.csv (local only, not in Git)
 
 Sources of truth: the raw sales file, the split and row counts in DECISIONS.md and the
 data fact sheet, and the Kaggle file sample_submission.csv.
@@ -18,7 +18,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "2_BaselineModel" / "outputs"
 EXT = ROOT / "external_data"
-SUBMISSION = EXT / "submissions" / "card04_kaggle_baseline.csv"
+SUBMISSION = EXT / "submissions" / "cardK01_kaggle_baseline.csv"
 SALES_URL = (
     "https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/"
     "main/data/bakery/umsatzdaten_gekuerzt.csv"
@@ -32,7 +32,7 @@ def raw():
 
 @pytest.fixture(scope="module")
 def predictions():
-    return pd.read_csv(OUT / "card04_predictions.csv", parse_dates=["Datum"])
+    return pd.read_csv(OUT / "cardK01_predictions.csv", parse_dates=["Datum"])
 
 
 def expected_mean(raw, rows, cutoff):
@@ -62,7 +62,7 @@ def test_dry_run_uses_only_sales_up_to_cutoff(predictions, raw):
 
 
 def test_dry_run_mape_reproduces(predictions):
-    scores = pd.read_csv(OUT / "card04_scores.csv")
+    scores = pd.read_csv(OUT / "cardK01_scores.csv")
     row = scores[(scores["split"] == "validation") & (scores["segment"] == "all rows")]
     error = (predictions["prediction"] - predictions["Umsatz"]).abs() / predictions["Umsatz"]
     assert row["n"].iloc[0] == len(predictions)

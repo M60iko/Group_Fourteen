@@ -26,7 +26,8 @@ This is card 2 of a series; `/implement-experiment` builds one card at a time, s
 1. [End-to-end baseline](01-end-to-end-baseline.md): the pipeline and the reference score (done).
 2. [Raw sales model](02-raw-sales-model.md): linear regression on sales known at closing time.
 3. [Weekday and holidays](03-weekday-and-holidays.md): adds calendar features to card 2.
-4. [Kaggle baseline](04-kaggle-baseline.md): first card of the separate Kaggle track (no recent sales), done.
-5. Later, not yet carded: weather, Kiel Week, inflation, a neural network (week 8), further Kaggle cards.
+4. Later, not yet carded: weather, Kiel Week, inflation, a neural network (week 8).
+
+Separate **Kaggle track** (no recent sales, own numbering K1, K2, …): [K1 Kaggle baseline](K01-kaggle-baseline.md) (done).
 
 Every card writes `2_BaselineModel/outputs/cardNN_predictions.csv` and `cardNN_scores.csv` in the format of card 1 (same columns, same scored rows, segment `all rows` for the criterion), so cards can be compared row by row. Build code so the next card only has to add its one change; do not change the scored rows or the checks of earlier cards.

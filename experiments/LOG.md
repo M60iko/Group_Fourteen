@@ -2,14 +2,15 @@
 
 One entry per run that counts. Never delete entries; mark superseded ones.
 
-## 2026-12-08: Card 4 Kaggle baseline (mean per group × weekday × month)
-**Change vs. previous best:** first card of the Kaggle track ([card](../issues/04-kaggle-baseline.md), [notebook](../2_BaselineModel/card04_kaggle_baseline.ipynb)).
+## 2026-12-08: Kaggle card K1 baseline (mean per group × weekday × month)
+**Note:** first logged as card 4; renamed to K1 the same day (Kaggle cards have their own numbering).
+**Change vs. previous best:** first card of the Kaggle track ([card](../issues/K01-kaggle-baseline.md), [notebook](../2_BaselineModel/cardK01_kaggle_baseline.ipynb)).
 **Data / features:** dry run: means from sales up to 2017-07-31, forecast for all 1,841 validation rows; submission: means from all sales up to 2018-07-31, forecast for all 1,830 test IDs. No fallback was needed (every group × weekday × month combination occurred).
 **Config / seed(s):** deterministic.
 **Validation result (dry run):** **MAPE over all rows 22.0 %** (MAE 37.4).
 **By segment (MAPE):** Bread 19.9 % · Rolls 18.9 % · Croissants 21.0 % · Confectionery 25.7 % · Cakes 19.7 % · Seasonal bread 54.3 %. Largest errors: seasonal bread at the start of its season, two days in late May 2018 (24 and 28 May, confectionery, far below normal; no holiday, cause unknown), New Year's Eve, Easter Monday, and Sundays in February (confectionery forecast too high, because the carnival peak raises the February mean).
-**Kaggle public leaderboard:** not yet uploaded (file `external_data/submissions/card04_kaggle_baseline.csv`, local only).
-**Checks:** all passing (42), including `checks/test_card04_kaggle_baseline.py`.
+**Kaggle public leaderboard:** not yet uploaded (file `external_data/submissions/cardK01_kaggle_baseline.csv`, local only).
+**Checks:** all passing (42), including `checks/test_cardK01_kaggle_baseline.py`.
 **Verdict:** adopt as the Kaggle reference (team to confirm).
 **Commit:** see git history ("Card 4 Kaggle baseline")
 

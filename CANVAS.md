@@ -36,7 +36,7 @@
 <!-- Metric(s), the baseline to beat, what is good enough to act on. Which errors are worse than others? -->
 - **Metrics:** MAPE and the mean absolute error in turnover (MAE), each per product group and for the daily total of all groups. Always reported on validation data, next to the training score.
 - **Baseline to beat:** same weekday of the previous week (current practice).
-- **Good enough:** provisionally require lower validation MAE than the baseline on eligible daily totals. Report MAPE alongside MAE and report results for every product group. The [analysis plan](issues/plan-next-day-turnover.md#baseline-and-success) specifies shared scoring coverage.
+- **Good enough:** lower validation **MAPE over all scored rows** (every date × product group, as on Kaggle) than the baseline, on the same rows ([decision 2026-12-08](DECISIONS.md#2026-12-08-success-criterion-is-the-mape-over-all-rows)). Report MAE and the daily total alongside, and report results for every product group. The [analysis plan](issues/plan-next-day-turnover.md#baseline-and-success) specifies shared scoring coverage.
 - **Costly errors:** baking too much and too little are treated as equally bad for now, because there is no cost data. Open question for the client.
 - **Split:** training 01.07.2013 – 31.07.2017, validation 01.08.2017 – 31.07.2018, test = Kaggle file. No training date after the start of validation.
 - **Variants:** the next-day forecast is the main evaluation. The Kaggle forecast is evaluated separately, without recent sales.
@@ -80,8 +80,8 @@
 ### 9. Experiments 🤖
 <!-- Experiment cards and their status; best result so far vs. baseline. Link experiments/LOG.md. -->
 - **Cards** (drafted from the analysis plan; order and granularity to be approved by the team):
-  1. [End-to-end baseline](issues/01-end-to-end-baseline.md): done 2026-12-08. Validation daily total MAE 130.8, MAPE 12.9 % (provisional eligibility rule). See the [log](experiments/LOG.md).
-  2. [Raw sales model](issues/02-raw-sales-model.md): draft, blocked by card 1 and the choice of model type.
+  1. [End-to-end baseline](issues/01-end-to-end-baseline.md): done 2026-12-08. **Validation MAPE over all rows 22.0 %** (criterion); daily total MAPE 12.9 %, MAE 130.8. See the [log](experiments/LOG.md).
+  2. [Raw sales model](issues/02-raw-sales-model.md): linear regression (decided 2026-12-08); next card.
   3. [Weekday and holidays](issues/03-weekday-and-holidays.md): draft, blocked by card 2 and approved holiday sources.
 - **Best so far:** the baseline itself (card 1).
 

@@ -6,8 +6,8 @@ At closing time, the operations manager decides how much to bake tomorrow for ea
 
 ## Hypotheses
 
-1. A model using raw sales data available at closing time will lower validation MAE for the daily total compared with the same weekday last week. Run both forecasts on shared scoring coverage. Keep the raw sales model as the reference for feature comparisons and require strictly lower daily-total MAE to consider it an improvement over current practice.
-2. Adding weekday and Schleswig-Holstein public and school holidays will lower validation MAE for the daily total compared with the raw sales model. Compare the models on the same rows and days with the same evaluation protocol. Keep the added features if daily-total MAE falls. Report per-group changes and require the resulting model to beat the same-weekday baseline before considering it an improvement over current practice.
+1. A model using raw sales data available at closing time will lower the validation MAPE over all rows compared with the same weekday last week. Run both forecasts on shared scoring coverage. Keep the raw sales model as the reference for feature comparisons and require a strictly lower MAPE over all rows to consider it an improvement over current practice.
+2. Adding weekday and Schleswig-Holstein public and school holidays will lower the validation MAPE over all rows compared with the raw sales model. Compare the models on the same rows with the same evaluation protocol. Keep the added features if the MAPE over all rows falls. Report per-group changes and require the resulting model to beat the same-weekday baseline before considering it an improvement over current practice.
 
 ## Target and unit
 
@@ -25,7 +25,7 @@ Train on 1 July 2013 through 31 July 2017 and use 1 August 2017 through 31 July 
 
 ## Baseline and success
 
-The baseline uses the same product group’s turnover seven days earlier. Provisionally, compare forecasts on shared coverage without a fallback and report coverage by product group and eligible day. The historical profile found 248 training rows and 42 validation rows without an exact seven-day match. Once daily-total eligibility is agreed, score each model and the baseline over the same eligible days with matching group coverage. The provisional success rule is strictly lower validation daily-total MAE than the baseline. Report MAPE and MAE on training and validation for each product group and the daily total, including groups where the model falls short. Over- and under-prediction carry equal weight.
+The baseline uses the same product group’s turnover seven days earlier. Provisionally, compare forecasts on shared coverage without a fallback and report coverage by product group and eligible day. The historical profile found 248 training rows and 42 validation rows without an exact seven-day match. The success rule is a strictly lower validation MAPE over all scored rows (every date × product group, as on Kaggle) than the baseline, on the same rows (updated 2026-12-08, see the decision log; it replaces the provisional daily-total MAE rule). Report MAPE and MAE on training and validation for each product group and the daily total, including groups where the model falls short. Note that MAPE penalises over-prediction more than under-prediction of the same size in money.
 
 ## Checkpoints
 

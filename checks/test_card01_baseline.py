@@ -108,6 +108,18 @@ def test_group_scores_reproduce_from_raw(scores, raw):
         assert row["n"].iloc[0] == len(part)
 
 
+def test_overall_mape_over_all_rows_reproduces_from_raw(scores, raw):
+    # Success criterion (DECISIONS.md, 2026-12-08): MAPE over all scored rows, as on Kaggle.
+    data = raw.assign(prediction=raw["id"].map(seven_days_earlier_by_id(raw))).dropna()
+    data["split"] = np.where(data["Datum"] <= TRAIN_END, "train", "validation")
+    for split, part in data.groupby("split"):
+        row = scores[(scores["split"] == split) & (scores["segment"] == "all rows")]
+        assert len(row) == 1, split
+        error = (part["prediction"] - part["Umsatz"]).abs()
+        assert row["n"].iloc[0] == len(part)
+        assert np.isclose(row["MAPE"].iloc[0], (error / part["Umsatz"]).mean() * 100)
+
+
 def test_daily_total_uses_only_eligible_days(scores, raw, predictions):
     # Provisional rule: groups 1-5 all recorded, and every recorded group has a match.
     recorded = raw.groupby("Datum")["Warengruppe"].agg(set)

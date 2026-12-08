@@ -1,13 +1,13 @@
 # Card 1: End-to-end baseline (same weekday last week)
 
 **Label:** experiment, ready-for-agent
-**Status:** implemented 2026-12-08 (see [experiment log](../experiments/LOG.md)). Card list drafted from the confirmed [analysis plan](plan-next-day-turnover.md); granularity and order still need team approval (see [TODO-TEAM-INPUT.md](../TODO-TEAM-INPUT.md)).
+**Status:** implemented 2026-12-08 (see [experiment log](../experiments/LOG.md)). Re-scored 2026-12-08 with the new criterion (MAPE over all rows): validation 22.0 %. Card list drafted from the confirmed [analysis plan](plan-next-day-turnover.md); granularity and order still need team approval (see [TODO-TEAM-INPUT.md](../TODO-TEAM-INPUT.md)).
 
 ## Hypothesis
 The current practice, "bake what this product group sold on the same weekday last week", can be run end to end on the agreed split and gives the reference score every later card must beat. No improvement is expected; this card builds the pipeline.
 
 ## Change
-None compared with current practice. Raw sales → load checkpoint → seven-day baseline (merge checkpoint) → date split → one prediction per scored row → MAPE and MAE per product group and for the daily total, on training and validation data. Output: `2_BaselineModel/outputs/card01_predictions.csv` and `2_BaselineModel/outputs/card01_scores.csv`.
+None compared with current practice. Raw sales → load checkpoint → seven-day baseline (merge checkpoint) → date split → one prediction per scored row → MAPE over all rows (the success criterion), plus MAPE and MAE per product group and for the daily total, on training and validation data. Output: `2_BaselineModel/outputs/card01_predictions.csv` and `2_BaselineModel/outputs/card01_scores.csv`.
 
 ## Decision rule
 Adopt as the reference if all checks are green and the scores are reproduced by the checks from the raw sales file. There is no model to beat yet.
@@ -21,4 +21,15 @@ None (can start immediately).
 
 ## Provisional choices (team to confirm)
 - **Shared coverage:** rows without an exact seven-day match are not scored (no fallback), as in the plan.
-- **Daily total:** a day counts if all five regular groups (1–5) were recorded and every recorded group, including seasonal bread, has a seven-day match. This copies the rule in `2_BaselineModel/first_next_day_forecast.ipynb`. Daily-total eligibility is still an open decision.
+- **Daily total (reported for information only since 2026-12-08):** a day counts if all five regular groups (1–5) were recorded and every recorded group, including seasonal bread, has a seven-day match. This copies the rule in `2_BaselineModel/first_next_day_forecast.ipynb`. Daily-total eligibility is still an open decision.
+
+## Card sequence (context for `/implement-experiment`)
+
+This is card 1 of a series; `/implement-experiment` builds one card at a time, so keep the later cards in mind:
+
+1. [End-to-end baseline](01-end-to-end-baseline.md): the pipeline and the reference score (done).
+2. [Raw sales model](02-raw-sales-model.md): linear regression on sales known at closing time.
+3. [Weekday and holidays](03-weekday-and-holidays.md): adds calendar features to card 2.
+4. Later, not yet carded: weather, Kiel Week, inflation, a neural network (week 8), and the separate Kaggle variant without recent sales.
+
+Every card writes `2_BaselineModel/outputs/cardNN_predictions.csv` and `cardNN_scores.csv` in the format of card 1 (same columns, same scored rows, segment `all rows` for the criterion), so cards can be compared row by row. Build code so the next card only has to add its one change; do not change the scored rows or the checks of earlier cards.

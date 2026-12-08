@@ -2,6 +2,16 @@
 
 One entry per run that counts. Never delete entries; mark superseded ones.
 
+## 2026-12-08: Card 1 re-scored with the new criterion (MAPE over all rows)
+**Change vs. previous best:** no change to the forecast; the success criterion changed from daily-total MAE to the MAPE over all scored rows ([decision](../DECISIONS.md#2026-12-08-success-criterion-is-the-mape-over-all-rows)). The notebook now also writes the segment `all rows`.
+**Data / features:** as in the entry below.
+**Config / seed(s):** deterministic.
+**Validation result:** **MAPE over all rows 22.0 %** on 1,799 rows (MAE 37.0); training 22.4 % on 7,245 rows (MAE 39.9). Daily total for information: MAPE 12.9 %, MAE 130.8.
+**By segment:** unchanged, see the entry below. Seasonal bread (43.1 %) and bread (26.6 %) push the overall MAPE up most; seasonal bread has only 49 of the 1,799 rows.
+**Checks:** all passing (31), including the new `test_overall_mape_over_all_rows_reproduces_from_raw`.
+**Verdict:** proposed: adopt as the reference; card 2 must beat 22.0 % on the same rows (team to confirm).
+**Commit:** see git history ("Switch success criterion to MAPE over all rows")
+
 ## 2026-12-08: Card 1 end-to-end baseline (same weekday last week)
 **Change vs. previous best:** none; first run, builds the pipeline ([card](../issues/01-end-to-end-baseline.md), [notebook](../2_BaselineModel/card01_end_to_end_baseline.ipynb)).
 **Data / features:** course sales file `umsatzdaten_gekuerzt.csv` (9,334 rows); forecast = same product group's turnover exactly seven days earlier. Rows without a match are not scored (248 training, 42 validation).

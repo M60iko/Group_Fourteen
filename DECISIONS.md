@@ -2,9 +2,37 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-08: Success criterion is the MAPE over all rows
+
+**Canvas block:** [4 (success)](CANVAS.md#4-success-)
+
+**Decision:** A model counts as better than another (and than the same-weekday baseline) if its **validation MAPE over all scored rows** (every date × product group, pooled) is strictly lower, on the same rows. This replaces the provisional daily-total MAE rule of 2026-12-04. MAPE and MAE per product group and for the daily total are still reported alongside.
+
+**Reason:** Kaggle scores the submission with exactly this MAPE, and the course asks for the MAPE overall and per product group. Using the same metric for decisions avoids optimising for one number and being graded on another. It also takes the open daily-total eligibility question off the critical path: the daily total is now reported for information only.
+
+**Consequences to keep in mind:** MAPE weighs errors on small turnover heavily (seasonal bread, confectionery), and it penalises over-forecasts more than under-forecasts of the same size in money. This differs from the decision of 2026-11-20 to weigh over- and under-baking equally. MAPE is undefined when actual turnover is 0, so absent sales rows must not be filled with 0 in scored data.
+
+**Alternatives considered:** MAPE of the daily total (still needs the eligibility rule); keeping MAE (does not match the grading).
+
+**Decided by:** Rebecca, 2026-12-08 (to be confirmed by Marco, Aia and Maria).
+
+**Reference:** baseline re-scored in the [experiment log](experiments/LOG.md): validation MAPE over all rows 22.0 %.
+
+## 2026-12-08: Card 2 uses linear regression
+
+**Canvas block:** [9 (experiments)](CANVAS.md#9-experiments-)
+
+**Decision:** The first trained model ([card 2](issues/02-raw-sales-model.md)) is a linear regression on sales known at closing time and the one-hot product group.
+
+**Reason:** It is the week 6 model, each coefficient can be explained to the team and the client, and it gives a simple reference before the neural network.
+
+**Decided by:** Rebecca, 2026-12-08 (to be confirmed by the team).
+
 ## 2026-12-04: Next-day analysis plan checkpoints and model order
 
 **Decision:** The team confirmed the six checkpoints. Start with a raw sales model that includes turnover through today's closing time, then add weekday and Schleswig-Holstein public and school holidays. Estimate seasonal bread offer periods from comparable times in earlier years. Defer the Kaggle variant.
+
+**Updated 2026-12-08:** the daily-total MAE rule below is replaced by the MAPE over all rows (see the entry of 2026-12-08). Shared coverage still applies.
 
 **Provisional evaluation rule:** Compare on shared coverage with the seven-day baseline and require lower validation daily-total MAE. Report MAPE alongside MAE. Shared coverage avoids introducing a second baseline rule, and MAE expresses forecast error in turnover. Daily-total eligibility and MAPE handling if actuals can be zero remain open, as do the exact seasonal bread rule and the holiday sources.
 
@@ -52,7 +80,7 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-11-20: What is known in advance
 **Canvas block:** 6
-**Updated 2026-11-27:** The weather and Kiel Week assumptions below are superseded by the current [canvas block 6](CANVAS.md#6-known-in-advance-).
+**Updated 2026-11-27:** The weather and Kiel Week assumptions below are superseded by the current [canvas block 6](CANVAS.md#6-known-in-advance-). For weather this means: a forecast for date *D* uses the weather **observed on *D − 1*** (known at closing time), not the observed weather of *D* as a stand-in for a forecast.
 **Decision:** Features may use sales up to and including today, tomorrow's calendar, whether seasonal bread is on offer, and the weather forecast (observed weather as a stand-in). Tomorrow's sales and anything computed from them are excluded. In the Kaggle variant no sales after 31.07.2018 are used.
 **Reason:** The forecast is made at closing time of the day before; everything else would be leakage.
 **Alternatives considered:** Leaving weather out because only observed weather exists, rejected; it is kept and named as a slightly optimistic stand-in.
@@ -67,6 +95,7 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-11-20: Success criterion
 **Canvas block:** 4
+**Updated 2026-12-08:** superseded by "Success criterion is the MAPE over all rows" (2026-12-08).
 **Decision:** A model must beat the baseline (same weekday last week) at least on the daily total of all groups; the goal is to beat it in every group.
 **Reason:** The total matters most for the daily plan; groups where the model is worse are reported openly.
 **Alternatives considered:** Requiring a win in every group (agent's recommendation), relaxed to the total as the minimum.

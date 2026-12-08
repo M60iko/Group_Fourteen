@@ -14,6 +14,6 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | Inflation rate | Change of the HICP compared with the same month one year earlier | % | `inflation_all_items_pct`, `inflation_bread_cereals_pct`; starts in 01/2013. Not the same as the bakery's own price changes. |
 | MAPE | Mean absolute percentage error: average of abs(actual − forecast) / actual | % | Course metric. Large for small values, e.g. seasonal bread. |
 | MAE | Mean absolute error: average of abs(actual − forecast) | Turnover | The error in the unit of turnover; shows how big the error is in money terms. |
-| Daily total | Sum of the turnover of all product groups on one day | Turnover | Evaluated with MAPE and MAE next to the per-group values. |
+| Daily total | Sum of the turnover of all product groups on one day | Turnover | Reported with MAPE and MAE next to the per-group values, for information. |
 | Training / validation / test | Time-based split of the data | 01.07.2013 – 31.07.2017 / 01.08.2017 – 31.07.2018 / Kaggle file | Never split randomly. |
 | Baseline (same weekday last week) | Forecast = turnover of the same product group seven days earlier | – | Stands for current practice; every model must beat it. |

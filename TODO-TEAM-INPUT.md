@@ -4,23 +4,26 @@ Catch-up through week 5 was done by the agent on 2026-12-08. The items below can
 
 ## 1. Decide (blocking the next experiments)
 
-| # | Decision | Who | Why it matters / what the agent assumed |
+| # | Decision | Who | Why it matters / current state |
 |---|---|---|---|
-| D1 | **Approve the experiment cards** ([01](issues/01-end-to-end-baseline.md), [02](issues/02-raw-sales-model.md), [03](issues/03-weekday-and-holidays.md)): right size, right order, decision rules you would act on? | whole team | `/to-experiments` requires your approval. Cards 2 and 3 are drafts taken 1:1 from the confirmed analysis plan. |
-| D2 | **Model type for card 2** (e.g. linear regression on today's and last week's turnover) | whole team | Card 2 cannot start without it (week 6 topic). |
-| D3 | **Accept card 1 as the reference?** Validation daily total MAE 130.8, MAPE 12.9 % | whole team | `/review-results` recommends "accept"; the verdict is yours. Record it in `DECISIONS.md` and the [log entry](experiments/LOG.md). |
-| D4 | **Daily-total eligibility** and MAPE handling if actual turnover is zero | whole team | Assumed for now: a day counts if groups 1–5 were all recorded and every recorded group has a seven-day match (1,644 of 1,819 days). Changing it changes the daily-total score. |
-| D5 | **Seasonal bread offer rule** (which days count as "on offer") | Rebecca + team | Needed before group 6 can be scored officially. |
+| D0 | **Confirm the new success criterion:** MAPE over all rows, as on Kaggle (decided by Rebecca, 2026-12-08) | Marco, Aia, Maria | Replaces the daily-total MAE rule. Side effect: MAPE penalises over-baking more than under-baking, which conflicts with D10 ("both errors weigh the same"). See [decision log](DECISIONS.md#2026-12-08-success-criterion-is-the-mape-over-all-rows). |
+| D1 | **Approve the experiment cards** ([01](issues/01-end-to-end-baseline.md), [02](issues/02-raw-sales-model.md), [03](issues/03-weekday-and-holidays.md)): right size, right order, decision rules you would act on? | whole team | `/to-experiments` requires your approval. Each card now lists the whole card sequence, so `/implement-experiment` knows more cards follow. |
+| ~~D2~~ | ~~Model type for card 2~~ | – | Done 2026-12-08: linear regression (Rebecca; team to confirm). |
+| D3 | **Accept card 1 as the reference?** Validation MAPE over all rows **22.0 %** | whole team | `/review-results` recommends "accept"; the verdict is yours. Record it in `DECISIONS.md` and the [log entry](experiments/LOG.md). |
+| D4 | **Daily-total eligibility** | whole team | No longer blocking: the daily total is only reported for information. Assumed for now: a day counts if groups 1–5 were all recorded and every recorded group has a seven-day match (1,644 of 1,819 days). Absent sales must stay absent (never 0), otherwise MAPE is undefined. |
+| D5 | **Seasonal bread offer rule** (which days count as "on offer") | Rebecca + team | Needed for the real next-day forecast. Not needed for Kaggle: `test.csv` already contains seasonal bread rows only on its 56 sales days (01.11. – 28.12.2018). Informal rule: compare the time when it is on offer with the years before. |
 | D6 | **Holiday sources for Schleswig-Holstein** (public and school holidays) | Aia + team | Blocks card 3. |
-| D7 | Is tomorrow's **Kiel Week** flag known at closing time? | Aia + team | Open in canvas. |
-| D8 | **Weather gaps** (3 sales days without weather, blank weather codes) | Rebecca + team | Open in canvas; needed once weather enters a card. |
-| D9 | **Inflation**: feature or deflator, which series, one- or two-month lag | Maria + team | Open in canvas. |
-| D10 | Is over-baking or under-baking more costly? How to use the forecast during shocks such as lockdowns? | team with the client | Both errors are weighted equally until then. |
+| D7 | Is tomorrow's **Kiel Week** flag known at closing time? | Aia + team | Open in canvas. Informal rule: compare with the time when Kiel Week usually takes place (last two weeks in June). |
+| D8 | **Weather gaps** (3 sales days without weather, blank weather codes) | Rebecca + team | Open in canvas; proposal in [feature-weather-rebecca.md](docs/feature-weather-rebecca.md). Also needed for the 13 test days without weather (every Kaggle ID needs a forecast). |
+| D9 | **Inflation**: feature or deflator, which series, one- or two-month lag | Maria + team | Open in canvas. `DECISIONS.md` (2026-11-20) mentions a one-month delay, Marco's notebook uses two months. |
+| D11 | **Baseline for the Kaggle variant** | whole team | Our baseline (same weekday last week) is impossible in the test year (no sales). The competition page suggests "the average sales per product category, weekday and month"; every later Kaggle model should beat it. Needs a card. |
+| D10 | Is over-baking or under-baking more costly? How to use the forecast during shocks such as lockdowns? | team with the client | Both errors were weighted equally; see D0. |
 
 ## 2. Only you can do (accounts and access)
 
-- [ ] **Kaggle test data (week 5 task, still open).** Someone with a Kaggle login downloads `test.csv` and `sample_submission.csv` into `external_data/` (that folder is git-ignored, so each person who runs it needs their own copy) and merges the test keys with the weather and Kiel Week data. The agent could not do this: the competition pages need a login.
-- [ ] **Kaggle facts in `AGENTS.md` → Data (week 4 task).** Record from the Kaggle page: the evaluation metric, the submission format and the deadline. Please also verify the numbers already written there against the real files: the bullet says `train.csv` has 6,380 rows and `kiwo.csv` about 100 rows, but the course documentation lists 72 Kiel Week rows.
+- [x] **Kaggle test data (week 5 task)**: done 2026-12-08. Files in `external_data/` (moved there from the repo root, where Git would have picked them up), checked and merged with weather and Kiel Week in [`rebecca-kaggle-test-merge.ipynb`](0_DataPreparation/rebecca-kaggle-test-merge.ipynb). Everyone else: download the Kaggle files into `external_data/` yourself, then the notebook and `checks/test_kaggle_test_merge.py` run on your laptop too (without the files the checks are skipped).
+- [x] **Kaggle facts in `AGENTS.md`**: verified against the files. IDs have 7 digits and the template column is `Umsatz` (capital U), unlike the example on the competition page. `test.csv` has 1,830 rows, `train.csv` 9,334, `kiwo.csv` 72.
+- [ ] **Exact closing date** of the competition (the page says "a month to go" on 2026-12-08): add it to `AGENTS.md`.
 - [ ] Not checkable in the repo: everyone has a Kaggle account, the team is confirmed on EduHub with all members as authors, and the week 4–5 videos have been watched.
 
 ## 3. Review what the agent wrote
@@ -30,9 +33,21 @@ Catch-up through week 5 was done by the agent on 2026-12-08. The items below can
 - [ ] README section *Data split and fair evaluation* (week 5 deliverable for the data team).
 - [ ] [`2_BaselineModel/card01_end_to_end_baseline.ipynb`](2_BaselineModel/card01_end_to_end_baseline.ipynb) and [`checks/test_card01_baseline.py`](checks/test_card01_baseline.py): do the checks use sources of truth you agree with?
 
-## 4. Housekeeping
+## 4. Inconsistencies found in the review of 2026-12-08
 
-- [ ] **Push** (driver), after the review. Committed locally on Rebecca's laptop in 29a9ca0, not pushed yet. `uv run pytest checks` → 30 passed.
-- [ ] Two uncommitted notebook changes were already on Rebecca's laptop: a kernel name in `inflation_germany.ipynb`, and a fix in `kaggle-bakery-sales-prediction.ipynb` (the committed version has a markdown line without quotes, which makes the file invalid JSON). Commit the fix.
+Fixed by the agent: weather wording in `docs/data-fact-sheet.md` (now: weather of the day before, as in canvas block 6), superseded notes in `DECISIONS.md`, the stray quote in `AGENTS.md`, one Kaggle data folder.
+
+Still open (in notebooks of individual members, so not changed by the agent):
+
+- [ ] `1_DatasetCharacteristics/m60iko-time-series.ipynb` (Marco) fills days without a sales row with 0 ("91 days with zero sales" for confectionery). The course documentation warns against this, the other notebooks leave these days empty, and MAPE cannot handle 0.
+- [ ] `0_DataPreparation/kaggle-bakery-sales-prediction.ipynb` (Marco): wrong row counts (says 6,380 / 1,736 / ~100; the files have 9,334 / 1,830 / 72) and the note "Kaggle train is a subset" (it is identical to the course data), and `dwd_kiel_holtenau_daily.csv` / `aia-holidaysDE.csv` are called "the course's processed files", but they are our own files.
+- [ ] `1_DatasetCharacteristics/aia-rolls-time-series.ipynb` (Aia) writes "EUR"; the source does not state the currency.
+- [ ] `1_DatasetCharacteristics/rebecca-temperature-bread-monthend.ipynb` (Rebecca) says "133 units of bread turnover"; it is turnover, not units.
+- [ ] Canvas block 5 lists only inflation; sales, weather and Kiel Week and a link to the data fact sheet are missing.
+- [ ] The week 4 check "one row per date and product group" exists only for the raw file, not for merged data.
+- [ ] The README description is still template text ("beginning with a baseline linear regression model").
+
+## 5. Housekeeping
+
 - [ ] `issues/plan-next-day-forecast.md` (Rebecca's old draft plan, never committed) is superseded by `issues/plan-next-day-turnover.md`. Keep it or delete it?
 - [ ] Still placeholders: team roles in `AGENTS.md` and the cover image and additional data sources in `README.md`.

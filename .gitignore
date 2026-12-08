@@ -17,4 +17,4 @@ Thumbs.db
 
 # External data (Kaggle competitions, downloaded datasets)
 external_data/
-
+kaggle/data/

@@ -2,6 +2,20 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-11: Success criterion, experiment cards and card 1 reference confirmed
+
+**Canvas block:** [4 (success)](CANVAS.md#4-success-), [9 (experiments)](CANVAS.md#9-experiments-)
+
+**Decision:**
+- **D0:** the MAPE over all rows (decision of 2026-12-08) is the success criterion for every card.
+- **D1:** cards [01](issues/01-end-to-end-baseline.md), [02](issues/02-raw-sales-model.md) and [03](issues/03-weekday-and-holidays.md) are approved in size, order and decision rules. This includes linear regression for card 2. Card 3 stays blocked until card 2 is done and the holiday sources are approved (D6).
+- **D3:** card 1 (same weekday last week) is the reference for the next-day track: **validation MAPE over all rows 22.0 %** on 1,799 rows.
+- The two analysis plan drafts are merged into [one plan](issues/plan-next-day-turnover.md). Hypotheses 1–2 are unchanged. Hypotheses 3–7 (day before a holiday, weather, Kiel Week, seasonal bread, inflation) were added from an earlier draft of 2026-11-30 as *proposed* and are not yet carded.
+
+**Reason:** the week 6 cards need a confirmed criterion and reference. `/review-results` recommended accepting card 1.
+
+**Decided by:** team catch-up, 2026-12-11. Open for objections from every member at the next session.
+
 ## 2026-12-08: Kaggle baseline is the mean per product group × weekday × month
 
 **Canvas block:** [4 (success)](CANVAS.md#4-success-), [9 (experiments)](CANVAS.md#9-experiments-)
@@ -12,7 +26,7 @@ Newest first. One entry per decision taken at a stop point.
 
 **Alternatives considered:** same weekday one year earlier as the baseline (dry run 22.7 %, noisier); see the [exploratory dry run](2_BaselineModel/rebecca-kaggle-baseline-ideas.ipynb).
 
-**Decided by:** Rebecca, 2026-12-08 (to be confirmed by Aia and Maria).
+**Decided by:** team catch-up, 2026-12-08 (to be confirmed at the next session).
 
 ## 2026-12-08: Success criterion is the MAPE over all rows
 
@@ -26,7 +40,7 @@ Newest first. One entry per decision taken at a stop point.
 
 **Alternatives considered:** MAPE of the daily total (still needs the eligibility rule); keeping MAE (does not match the grading).
 
-**Decided by:** Rebecca, 2026-12-08 (to be confirmed by Marco, Aia and Maria).
+**Decided by:** team catch-up, 2026-12-08. Confirmed 2026-12-11 (D0, see the entry above).
 
 **Reference:** baseline re-scored in the [experiment log](experiments/LOG.md): validation MAPE over all rows 22.0 %.
 
@@ -38,7 +52,7 @@ Newest first. One entry per decision taken at a stop point.
 
 **Reason:** It is the week 6 model, each coefficient can be explained to the team and the client, and it gives a simple reference before the neural network.
 
-**Decided by:** Rebecca, 2026-12-08 (to be confirmed by the team).
+**Decided by:** team catch-up, 2026-12-08. Confirmed 2026-12-11 with the card approval (D1).
 
 ## 2026-12-04: Next-day analysis plan checkpoints and model order
 

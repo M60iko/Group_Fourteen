@@ -9,7 +9,7 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Config / seed(s):** deterministic.
 **Validation result (dry run):** **MAPE over all rows 22.0 %** (MAE 37.4).
 **By segment (MAPE):** Bread 19.9 % · Rolls 18.9 % · Croissants 21.0 % · Confectionery 25.7 % · Cakes 19.7 % · Seasonal bread 54.3 %. Largest errors: seasonal bread at the start of its season, two days in late May 2018 (24 and 28 May, confectionery, far below normal; no holiday, cause unknown), New Year's Eve, Easter Monday, and Sundays in February (confectionery forecast too high, because the carnival peak raises the February mean).
-**Kaggle public leaderboard:** 0.19512 (= MAPE 19.5 %, uploaded 2026-12-08 by Rebecca; file `external_data/submissions/cardK01_kaggle_baseline.csv`, local only). The public score covers only part of the test year; better than the dry run (22.0 %), which is plausible because the submission model also learned from the validation year.
+**Kaggle public leaderboard:** 0.19512 (= MAPE 19.5 %, uploaded 2026-12-08; file `external_data/submissions/cardK01_kaggle_baseline.csv`, local only). The public score covers only part of the test year; better than the dry run (22.0 %), which is plausible because the submission model also learned from the validation year.
 **Checks:** all passing (42), including `checks/test_cardK01_kaggle_baseline.py`.
 **Verdict:** adopt as the Kaggle reference (team to confirm).
 **Commit:** see git history ("Card 4 Kaggle baseline")
@@ -29,7 +29,7 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Validation result:** **MAPE over all rows 22.0 %** on 1,799 rows (MAE 37.0); training 22.4 % on 7,245 rows (MAE 39.9). Daily total for information: MAPE 12.9 %, MAE 130.8.
 **By segment:** unchanged, see the entry below. Seasonal bread (43.1 %) and bread (26.6 %) push the overall MAPE up most; seasonal bread has only 49 of the 1,799 rows.
 **Checks:** all passing (31), including the new `test_overall_mape_over_all_rows_reproduces_from_raw`.
-**Verdict:** proposed: adopt as the reference; card 2 must beat 22.0 % on the same rows (team to confirm).
+**Verdict:** adopted as the reference on 2026-12-11 ([decision](../DECISIONS.md)); card 2 must beat 22.0 % on the same rows.
 **Commit:** see git history ("Switch success criterion to MAPE over all rows")
 
 ## 2026-12-08: Card 1 end-to-end baseline (same weekday last week)

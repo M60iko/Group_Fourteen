@@ -1,7 +1,7 @@
 # Card 3: Add weekday and Schleswig-Holstein holidays
 
 **Label:** experiment
-**Status:** DRAFT, not approved. From hypothesis 2 of the [analysis plan](plan-next-day-turnover.md).
+**Status:** approved 2026-12-11 (D1); blocked by card 2 and the holiday sources (D6). From hypothesis 2 of the [analysis plan](plan-next-day-turnover.md).
 
 ## Hypothesis
 Adding the weekday of the forecast date (Monday to Sunday) and Schleswig-Holstein public and school holidays lowers the validation MAPE over all rows compared with the raw sales model (card 2).
@@ -26,7 +26,7 @@ This is card 3 of a series; `/implement-experiment` builds one card at a time, s
 1. [End-to-end baseline](01-end-to-end-baseline.md): the pipeline and the reference score (done).
 2. [Raw sales model](02-raw-sales-model.md): linear regression on sales known at closing time.
 3. [Weekday and holidays](03-weekday-and-holidays.md): adds calendar features to card 2.
-4. Later, not yet carded: weather, Kiel Week, inflation, a neural network (week 8).
+4. Proposed in the [analysis plan](plan-next-day-turnover.md#hypotheses), not yet carded: 4 day before a holiday, 5 weather, 6 Kiel Week, 7 seasonal bread (Advent), 8 inflation and trend; later a neural network (week 8).
 
 Separate **Kaggle track** (no recent sales, own numbering K1, K2, …): [K1 Kaggle baseline](K01-kaggle-baseline.md) (done).
 

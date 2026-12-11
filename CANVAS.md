@@ -79,12 +79,14 @@
 
 ### 9. Experiments 🤖
 <!-- Experiment cards and their status; best result so far vs. baseline. Link experiments/LOG.md. -->
-- **Cards** (drafted from the analysis plan; order and granularity to be approved by the team):
+- **Cards** (cards 1–3 approved 2026-12-11; card 1 is the reference):
   1. [End-to-end baseline](issues/01-end-to-end-baseline.md): done 2026-12-08. **Validation MAPE over all rows 22.0 %** (criterion); daily total MAPE 12.9 %, MAE 130.8. See the [log](experiments/LOG.md).
   2. [Raw sales model](issues/02-raw-sales-model.md): linear regression (decided 2026-12-08); next card.
-  3. [Weekday and holidays](issues/03-weekday-and-holidays.md): draft, blocked by card 2 and approved holiday sources.
+  3. [Weekday and holidays](issues/03-weekday-and-holidays.md): approved 2026-12-11, blocked by card 2 and approved holiday sources (D6).
+  4.–8. Proposed in the [analysis plan](issues/plan-next-day-turnover.md#hypotheses), not yet carded: day before a holiday, weather, Kiel Week, seasonal bread (Advent), inflation and trend.
 - **Kaggle track** (own numbering):
   - K1 [Kaggle baseline](issues/K01-kaggle-baseline.md): done 2026-12-08. Mean per group × weekday × month; dry run on the validation year: **MAPE over all rows 22.0 %**. Submission file local in `external_data/submissions/`.
+  - K2 calendar regression, K3 plus weather: proposed in the [analysis plan](issues/plan-next-day-turnover.md#kaggle-track-own-numbering-no-recent-sales).
 - **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: K1 (22.0 %, dry run; Kaggle public score 0.19512).
 
 ### 10. Findings 🤖

@@ -1,7 +1,7 @@
 # Card 1: End-to-end baseline (same weekday last week)
 
 **Label:** experiment, ready-for-agent
-**Status:** implemented 2026-12-08 (see [experiment log](../experiments/LOG.md)). Re-scored 2026-12-08 with the new criterion (MAPE over all rows): validation 22.0 %. Card list drafted from the confirmed [analysis plan](plan-next-day-turnover.md); granularity and order still need team approval (see [TODO-TEAM-INPUT.md](../TODO-TEAM-INPUT.md)).
+**Status:** implemented 2026-12-08 (see [experiment log](../experiments/LOG.md)). Re-scored 2026-12-08 with the new criterion (MAPE over all rows): validation 22.0 %. Accepted as the reference on 2026-12-11 (D3); cards 1–3 approved the same day (D1).
 
 ## Hypothesis
 The current practice, "bake what this product group sold on the same weekday last week", can be run end to end on the agreed split and gives the reference score every later card must beat. No improvement is expected; this card builds the pipeline.
@@ -30,7 +30,7 @@ This is card 1 of a series; `/implement-experiment` builds one card at a time, s
 1. [End-to-end baseline](01-end-to-end-baseline.md): the pipeline and the reference score (done).
 2. [Raw sales model](02-raw-sales-model.md): linear regression on sales known at closing time.
 3. [Weekday and holidays](03-weekday-and-holidays.md): adds calendar features to card 2.
-4. Later, not yet carded: weather, Kiel Week, inflation, a neural network (week 8).
+4. Proposed in the [analysis plan](plan-next-day-turnover.md#hypotheses), not yet carded: 4 day before a holiday, 5 weather, 6 Kiel Week, 7 seasonal bread (Advent), 8 inflation and trend; later a neural network (week 8).
 
 Separate **Kaggle track** (no recent sales, own numbering K1, K2, …): [K1 Kaggle baseline](K01-kaggle-baseline.md) (done).
 

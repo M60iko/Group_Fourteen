@@ -21,17 +21,18 @@ Written before any model result. Each hypothesis is tested on validation data ag
 Order: content questions first (holidays, weather, Kiel Week), then the slower effects. Each builds on the best model so far.
 
 3. **Day before a holiday** *(proposed card 4)*. Bread and rolls sell much more on the day before a public holiday (Maundy Thursday, Easter Saturday, 23/24 December, New Year's Eve). *Test:* add a "day before a public holiday" flag and a New Year's Eve flag, with an interaction with the product group. *Expected:* lower error on these days. *Keep if* the MAPE over all rows falls; also report the MAPE on the flagged days separately, because they are few but costly. *Evidence so far:* in card 1 and K1 the largest errors fall on exactly these days. The [feature relevance check](../1_DatasetCharacteristics/rebecca-feature-relevance.ipynb) shows effects up to three times a normal day, but little change in the average.
-4. **Today's weather** *(proposed card 5)*. Today's weather (temperature, deviation from the monthly normal, cloud cover, wind, weather groups) improves the forecast for seasonal bread and, after hot days, for confectionery and cakes, but hardly for bread. *Test:* add weather features with an interaction temperature × product group. *Keep if* the MAPE over all rows falls and at least one group improves. *Evidence so far:* weather helps a lot alone, but almost nothing on top of month and trend ("warm is largely summer"); a small effect is expected. Blocked by the weather gap rule (D8).
+4. **Today's weather** *(proposed card 5; Kaggle: K3)*. Today's weather (temperature, deviation from the monthly normal, cloud cover, wind, weather groups) improves the forecast for seasonal bread and, after hot days, for confectionery and cakes, but hardly for bread. *Test:* add weather features with an interaction temperature × product group. *Keep if* the MAPE over all rows falls and at least one group improves. *Evidence so far:* weather helps a lot alone, but almost nothing on top of month and trend ("warm is largely summer"); a small effect is expected. The weather gap rule is decided (D8).
 5. **Kiel Week** *(proposed card 6)*. Kiel Week raises turnover in the groups most bought by visitors (rolls, croissants). *Test:* add the Kiel Week flag, if its availability at closing time is confirmed (D7; the dates are published long in advance). *Keep if* the MAPE over all rows falls; report rolls and croissants separately.
-6. **Seasonal bread follows Advent** *(proposed card 7)*. A "weeks before Christmas" feature fits group 6 better than the month. *Test:* compare both for group 6. *Keep if* the MAPE of group 6 falls and the MAPE over all rows does not rise. Blocked by the offer rule (D5).
+6. **Seasonal bread follows Advent** *(proposed card 7; Kaggle: K4)*. A "weeks before Christmas" feature fits group 6 better than the month. *Test:* compare both for group 6. *Keep if* the MAPE of group 6 falls and the MAPE over all rows does not rise. The next-day card is blocked by the offer rule (D5; [proposal](../docs/seasonal-bread-offer-rule.md)); K4 is not, because Kaggle gives the offer days.
 7. **Inflation and trend** *(proposed card 8)*. Inflation explains slow level shifts. *Test:* add the published HICP value (or deflate turnover), and compare it with a simple linear trend. *Keep if* the MAPE over all rows falls; otherwise report it as not useful. Blocked by D9.
 
 ### Kaggle track (own numbering, no recent sales)
 
 The test year has no sales, so holidays, Kiel Week and weather matter more there than in the next-day track. Every Kaggle card must beat K1's dry-run MAPE over all rows on the validation year (22.0 %).
 
-- **K2 Calendar regression** *(proposed)*. A linear regression on log turnover with weekday × group, month, holidays, the day before a holiday, New Year's Eve, Kiel Week and trend. Exploratory dry run: 18.2 % ([notebook](../2_BaselineModel/rebecca-kaggle-baseline-ideas.ipynb), method G).
-- **K3 Plus weather** *(proposed)*. K2 plus the weather of the day before from the merged test file. Test whether weather adds anything on top of the calendar.
+- **[K2](K02-calendar-regression.md) Calendar regression** *(done 2026-12-13: 18.11 %)*. A linear regression on log turnover with weekday × group, month, holidays, the day before a holiday, New Year's Eve, Kiel Week and trend. Exploratory dry run: 18.2 % ([notebook](../2_BaselineModel/rebecca-kaggle-baseline-ideas.ipynb), method G).
+- **[K3](K03-weather-by-group.md) Plus weather × product group** *(done 2026-12-13: 17.99 %, gain within chance)*. K2 plus the weather of the day before (DWD-filled, D8), with a separate effect per product group. Tests whether weather adds anything on top of the calendar.
+- **[K4](K04-seasonal-bread-profile.md) Seasonal bread season profile** *(done 2026-12-13: 17.85 %)*. Hypothesis 6 for Kaggle: weeks before Christmas and weeks since the season start for group 6.
 
 ## Target and unit
 
@@ -43,7 +44,7 @@ Predict recorded turnover (`Umsatz`) for one forecast date (`Datum`) and product
 - **Sales history:** include turnover recorded through today's closing time, using the associated date and product group to align sales history to the forecast row. Tomorrow's turnover and aggregates that include it are excluded.
 - **Product group:** known in advance; six fixed one-hot categories.
 - **Calendar:** weekday from the forecast date, ordered Monday through Sunday; holiday calendars available at closing time, matched by forecast date.
-- **Weather:** observations from the day before the forecast date. Proposed gap rule (not yet approved, D8): missing weather days take the last earlier recorded day with a flag; blank weather codes form their own category. See the [weather proposal](../docs/feature-weather-rebecca.md).
+- **Weather:** observations from the day before the forecast date. Gaps are filled from DWD Kiel-Holtenau, blank weather codes count as dry, each with a flag (D8, decided 2026-12-13). See the [weather notes](../docs/feature-weather-rebecca.md).
 - **Inflation:** only a month already published at closing time.
 - **Joins:** left joins on the forecast date keep every sales row; observed sales keys are preserved.
 - **Learned transformations** (monthly temperature normals, scalers, encoders, imputations) are fitted on training data only.
@@ -103,6 +104,5 @@ Additional checks for the proposed hypotheses 3–7 and the Kaggle track (from t
 - The team to agree how absent sales rows affect daily-total eligibility (D4; the daily total is reported for information only).
 - Aia and the team to confirm public and school holiday sources and historical availability before card 3 (D6).
 - Aia and the team: is tomorrow's Kiel Week flag known at closing time (D7)?
-- Rebecca and the team: gap rule for weather and the meaning of blank weather codes (D8).
 - Maria and the team: inflation as a feature or for deflating turnover; which publication delay (D9).
 - The team and client to clarify whether over- and under-baking carry different costs (D10).

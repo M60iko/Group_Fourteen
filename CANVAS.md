@@ -65,6 +65,7 @@
 <!-- Joins, missing values, encodings, exclusions, each with a reason. Link the entries in DECISIONS.md. -->
 - **Agreed:** use the date split in block 4, forecast seasonal bread only when offered, use today's observed weather, and use Schleswig-Holstein as the holiday scope. Feature builders and product group owners are in the [decision log](DECISIONS.md#2026-11-27-feature-and-product-group-ownership).
 - **Model order:** start with raw sales, then add weekday and Schleswig-Holstein public and school holidays. Seasonal bread offer status will use comparable periods in earlier years. The exact rule remains open. Weather, Kiel Week, inflation, and the Kaggle variant are deferred. See the [analysis plan](issues/plan-next-day-turnover.md#hypotheses).
+- **Weather gaps (decided 2026-12-13):** filled from DWD Kiel-Holtenau, blank weather code = dry, each with a flag ([decision](DECISIONS.md)).
 - **Open:** holiday sources, the exact seasonal bread offer rule, absent sales and daily-total eligibility, and MAPE handling if actual turnover can be zero. See the [data fact sheet](docs/data-fact-sheet.md#open-decisions-and-proposed-checks) for profiling results.
 - **Leakage check for implementation:** fit any learned imputations, scalers or encoders on training data only. Any weather gap handling must use information available at the cutoff. Keep future turnover and any aggregates that include it out of the inputs.
 
@@ -86,8 +87,8 @@
   4.–8. Proposed in the [analysis plan](issues/plan-next-day-turnover.md#hypotheses), not yet carded: day before a holiday, weather, Kiel Week, seasonal bread (Advent), inflation and trend.
 - **Kaggle track** (own numbering):
   - K1 [Kaggle baseline](issues/K01-kaggle-baseline.md): done 2026-12-08. Mean per group × weekday × month; dry run on the validation year: **MAPE over all rows 22.0 %**. Submission file local in `external_data/submissions/`.
-  - K2 calendar regression, K3 plus weather: proposed in the [analysis plan](issues/plan-next-day-turnover.md#kaggle-track-own-numbering-no-recent-sales).
-- **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: K1 (22.0 %, dry run; Kaggle public score 0.19512).
+  - [K2 calendar regression](issues/K02-calendar-regression.md), [K3 + weather × product group](issues/K03-weather-by-group.md), [K4 seasonal bread season profile](issues/K04-seasonal-bread-profile.md): done 2026-12-13 (dry run 18.11 / 17.99 / 17.85 %).
+- **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: K4 (17.85 %, dry run; K3 17.99 %, K2 18.11 %, K1 22.04 % with public score 0.19512).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->
@@ -103,7 +104,6 @@
 - Lockdowns and similar shocks: the data contains none, so the model cannot know their effect. How should the forecast be used in such periods? (team, with the client)
 - Which sources should we use for Schleswig-Holstein public and school holidays? (Aia, with the team)
 - Can we obtain tomorrow's binary Kiel Week flag by closing time? (Aia, with the team)
-- How should we handle missing weather rows and blank weather fields? (Rebecca, with the team)
 - Should we use inflation as a feature or to deflate turnover? If it becomes a feature, which HICP series and release rule should we use? The value must have been published by closing time. (Maria, with the team)
 
 ## Decision log

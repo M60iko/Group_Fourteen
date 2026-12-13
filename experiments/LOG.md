@@ -2,6 +2,39 @@
 
 One entry per run that counts. Never delete entries; mark superseded ones.
 
+## 2026-12-13: Kaggle card K4 seasonal bread season profile
+**Change vs. previous best:** K3 with the month replaced, for seasonal bread only, by weeks until 24 December and weeks since the season start ([card](../issues/K04-seasonal-bread-profile.md), [notebook](../2_BaselineModel/cardK04_seasonal_bread_profile.ipynb)).
+**Data / features:** season start = first seasonal bread row in the rows to forecast (validation: 30.10.2017; Kaggle: 01.11.2018 from `test.csv`); the offer schedule, not turnover.
+**Config / seed(s):** OLS, deterministic; 206 coefficients.
+**Validation result (dry run):** **MAPE over all rows 17.85 %** (K3: 17.99 %, K2: 18.11 %, K1: 22.04 %); training 16.5 %. Adjusted R² 0.9000 (K3: 0.8969).
+**By segment (MAPE, K3 → K4):** **Seasonal bread 49.9 → 45.1**; groups 1–5 unchanged within 0.01 points. Seasonal bread training 30.2 % vs validation 45.1 % (overfitting risk, five seasons only). In 2017 the Advent rise came about a week later than in the training seasons (week of 20.11.: forecast 93, actual 56).
+**Kaggle public leaderboard:** not uploaded (file `external_data/submissions/cardK04_seasonal_bread_profile.csv`, local only).
+**Checks:** all passing (60), including `checks/test_cardK04_seasonal_bread_profile.py`.
+**Verdict:** adopt (both parts of the decision rule met); best Kaggle model so far.
+**Commit:** see git history ("Kaggle cards K2–K4")
+
+## 2026-12-13: Kaggle card K3 weather of the day before × product group
+**Change vs. previous best:** K2 plus the weather of the day before: temperature anomaly, temperature classes and weather groups per product group; cloud cover, wind and weekend × temperature class pooled ([card](../issues/K03-weather-by-group.md), [notebook](../2_BaselineModel/cardK03_weather_by_group.ipynb)).
+**Data / features:** `0_DataPreparation/weather_features_imputed.csv` (gaps filled from DWD Kiel-Holtenau, D8); 13 test dates filled and flagged.
+**Config / seed(s):** OLS, deterministic; 198 coefficients (K2: 134).
+**Validation result (dry run):** **MAPE over all rows 17.994 %** (K2: 18.107 %), difference −0.11 points; bootstrap over validation days, 95 % range −0.29 to +0.07. Training 16.7 %. Adjusted R² 0.8969 (K2: 0.8951).
+**By segment (MAPE, K2 → K3):** Bread 19.0 → 19.1 · Rolls 11.8 → 11.2 · Croissants 19.0 → 18.7 · Confectionery 22.7 → 22.4 · Cakes 13.5 → 13.5 · **Seasonal bread 47.0 → 49.9 (worse)**.
+**Kaggle public leaderboard:** not uploaded.
+**Checks:** all passing (54), including `checks/test_cardK03_weather_by_group.py`.
+**Verdict:** kept by the decision rule (strictly lower), but the gain is within chance; seasonal bread gets worse. K4 builds on K3. Weather should be re-tested in the week 8 neural network.
+**Commit:** see git history ("Kaggle cards K2–K4")
+
+## 2026-12-13: Kaggle card K2 calendar regression
+**Change vs. previous best:** replaces the K1 averages by a linear regression on log turnover with weekday, month, public holiday, day before / after a holiday, New Year's Eve, Kiel Week and trend, each per product group ([card](../issues/K02-calendar-regression.md), [notebook](../2_BaselineModel/cardK02_calendar_regression.ipynb), shared code `2_BaselineModel/kaggle_features.py`).
+**Data / features:** dry run fitted on sales up to 2017-07-31, forecast for all 1,841 validation rows; submission fitted on all sales up to 2018-07-31. Holidays provisional (D6): `aia-holidaysDE.csv` plus Reformation Day from 2018; no school holidays.
+**Config / seed(s):** OLS (statsmodels), deterministic; 134 coefficients; forecast = exp(prediction).
+**Validation result (dry run):** **MAPE over all rows 18.1 %** (K1: 22.0 %); training 16.9 %. Adjusted R² on training 0.895.
+**By segment (MAPE, K1 → K2):** Bread 19.9 → 19.0 · Rolls 18.9 → 11.8 · Croissants 21.0 → 19.0 · Confectionery 25.7 → 22.7 · Cakes 19.7 → 13.5 · Seasonal bread 54.3 → 47.0. Largest remaining errors: seasonal bread in mid-November 2017 (early season), confectionery in late May 2018 and on Sundays in February.
+**Kaggle public leaderboard:** not yet uploaded (file `external_data/submissions/cardK02_calendar_regression.csv`, local only).
+**Checks:** all passing (48), including `checks/test_cardK02_calendar_regression.py` (refit with noise in all later turnover reproduces the stored forecasts; holiday and Kiel Week flags match the source files).
+**Verdict:** adopt as the new Kaggle reference (decision rule: strictly lower than K1).
+**Commit:** see git history ("Kaggle cards K2–K4")
+
 ## 2026-12-08: Kaggle card K1 baseline (mean per group × weekday × month)
 **Note:** first logged as card 4; renamed to K1 the same day (Kaggle cards have their own numbering).
 **Change vs. previous best:** first card of the Kaggle track ([card](../issues/K01-kaggle-baseline.md), [notebook](../2_BaselineModel/cardK01_kaggle_baseline.ipynb)).

@@ -2,6 +2,20 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-13: Weather gaps are filled from DWD Kiel-Holtenau (D8)
+
+**Canvas block:** [7 (data decisions)](CANVAS.md#7-data-decisions-)
+
+**Decision:** Missing weather values are filled as tested in the [weather feature notes, update 2026-11-30](docs/feature-weather-rebecca.md#update-2026-11-30-imputation-final-encoding-and-embedding): course file first, then the DWD station 02564 Kiel-Holtenau converted with a linear formula learned on weather up to 30.07.2017, then a fallback (temperature: last earlier value; cloud cover: estimate from DWD sunshine and rain; wind: monthly normal). Every filled value carries a flag. A blank weather code counts as dry (flag `wx_code_blank`). Models use `0_DataPreparation/weather_features_imputed.csv`, which also covers the Kaggle year.
+
+**Reason:** on validation days with known values the DWD conversion halves the error of "last earlier value" (temperature 0.97 °C vs 2.04 °C; cloud cover 0.92 vs 1.98 eighths). Days with a blank code look like dry days (77 % without precipitation in both).
+
+**Alternatives considered:** last earlier day (the first proposal), monthly normal; both less accurate.
+
+**Leakage review:** the conversion formula is learned on weather up to 30.07.2017 only; every value used for forecast date D is from D − 1 or earlier.
+
+**Decided by:** team, 2026-12-13.
+
 ## 2026-12-11: Success criterion, experiment cards and card 1 reference confirmed
 
 **Canvas block:** [4 (success)](CANVAS.md#4-success-), [9 (experiments)](CANVAS.md#9-experiments-)

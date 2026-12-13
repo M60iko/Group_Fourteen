@@ -26,6 +26,6 @@ None.
 This is **K1**, the first card of the **Kaggle track** (Kaggle cards are numbered K1, K2, … separately from the next-day cards 1, 2, 3). `/implement-experiment` builds one card at a time, so keep the others in mind:
 
 - Next-day track: [1 baseline](01-end-to-end-baseline.md) (done), [2 raw sales model](02-raw-sales-model.md), [3 weekday and holidays](03-weekday-and-holidays.md).
-- Kaggle track: **K1 baseline** (this card), then planned but not yet carded: K2 median of the same weekday ± 2 weeks one year earlier (dry run 18.8 %), K3 linear regression with calendar, holidays, Kiel Week and trend (dry run 18.2 %); later the neural network.
+- Kaggle track: **K1 baseline** (this card), then [K2 calendar regression](K02-calendar-regression.md), [K3 + weather × product group](K03-weather-by-group.md), [K4 + seasonal bread season profile](K04-seasonal-bread-profile.md) (carded 2026-12-13); later the neural network. The median of the same weekday ± 2 weeks one year earlier (exploratory dry run 18.8 %) is not carded.
 
 Every Kaggle card writes `2_BaselineModel/outputs/cardKNN_predictions.csv` (validation dry run) and `cardKNN_scores.csv` in the format of card 1 (segment `all rows` for the criterion), plus a submission file in `external_data/submissions/`. Kaggle cards never use sales from the year they forecast.

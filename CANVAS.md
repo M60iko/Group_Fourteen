@@ -88,7 +88,9 @@
 - **Kaggle track** (own numbering):
   - K1 [Kaggle baseline](issues/K01-kaggle-baseline.md): done 2026-12-08. Mean per group × weekday × month; dry run on the validation year: **MAPE over all rows 22.0 %**. Submission file local in `external_data/submissions/`.
   - [K2 calendar regression](issues/K02-calendar-regression.md), [K3 + weather × product group](issues/K03-weather-by-group.md), [K4 seasonal bread season profile](issues/K04-seasonal-bread-profile.md): done 2026-12-13 (dry run 18.11 / 17.99 / 17.85 %).
-- **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: K4 (17.85 %, dry run; K3 17.99 %, K2 18.11 %, K1 22.04 % with public score 0.19512).
+  - [K05 + inflation](issues/K05-inflation.md): done 2026-12-14. Two-month-lagged bread and cereals inflation; **MAPE 21.15 %** (worse than K2, rejected).
+  - [K06 + Sunday/summer features](issues/K06-confectionery-cakes.md): done 2026-12-14. Sunday flag for Confectionery, summer indicator for Cakes; **MAPE 18.10 %** (negligible −0.01 point vs. K2, rejected).
+- **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: K4 (17.85 %, dry run; K3 17.99 %, K2 18.11 %, K06 18.10 %, K05 21.15 %, K1 22.04 % with public score 0.19512).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

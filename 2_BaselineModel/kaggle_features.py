@@ -1,9 +1,11 @@
-"""Shared code for the Kaggle cards K2, K3 and K4 (linear regression on log turnover).
+"""Shared code for the Kaggle cards K2, K3, K4, K05 and K06 (linear regression on log turnover).
 
 Each card adds exactly one change on top of the previous one:
 - K2: calendar features (weekday, month, holidays, Kiel Week, New Year's Eve, trend), each per product group
 - K3: + weather of the day before, per product group
 - K4: + seasonal bread season profile (group 6 only)
+- K05: + inflation (2-month lag), pooled (one effect for all groups)
+- K06: + Sunday flag for Confectionery (group 4) and summer indicator for Cakes (group 5)
 
 Kaggle cards never use sales from the year they forecast: `fit` only ever sees the rows it is given.
 """
@@ -165,3 +167,76 @@ def score_table(frame, split):
     for group, g in frame.groupby("Warengruppe"):
         rows.append({"split": split, "segment": str(group), "name": GROUP_NAMES[group], **score(g["Umsatz"], g["prediction"])})
     return pd.DataFrame(rows)
+
+
+def load_inflation():
+    """Inflation data from Eurostat HICP (Germany), monthly, 2012-01 to 2019-07.
+    Variables: hicp_all_items, hicp_bread_cereals, inflation_all_items_pct, inflation_bread_cereals_pct."""
+    inflation = pd.read_csv(ROOT / "0_DataPreparation" / "inflation_germany_monthly.csv", parse_dates=["month"])
+    return inflation
+
+
+def inflation_features(rows, inflation):
+    """K05: one pooled feature, `inflation_bread_cereals_pct`, with a 2-calendar-month lag.
+    Sales in August 2017 use June 2017 inflation. One effect for all product groups."""
+    # Create lookup table: year-month -> inflation value
+    infl_lookup = inflation.set_index(["month"])["inflation_bread_cereals_pct"].to_dict()
+
+    # Apply 2-month lag to each row
+    inflation_values = []
+    for idx, row in rows.iterrows():
+        d = row["Datum"]
+        year = d.year
+        month = d.month
+
+        # Apply 2-month lag: sales in month M use inflation from month M-2
+        lag_year = year
+        lag_month = month - 2
+        # Borrow a year when month is Jan or Feb
+        if lag_month <= 0:
+            lag_year -= 1
+            lag_month += 12
+
+        # Look up inflation for lagged year-month
+        key = pd.Timestamp(f"{lag_year}-{lag_month:02d}-01")
+        inflation_values.append(infl_lookup.get(key, np.nan))
+
+    f = pd.DataFrame(index=rows.index)
+    f["inflation_bread_cereals_pct"] = inflation_values
+    assert f["inflation_bread_cereals_pct"].notna().all(), "inflation missing for a forecast date"
+    return f
+
+
+def k05_design(rows):
+    """K05: calendar features * group + inflation (pooled, no group interaction)."""
+    calendar = calendar_features(rows, load_holidays(), load_kiwo_dates())
+    inflation = inflation_features(rows, load_inflation())
+    return design(rows, calendar, pooled=inflation)
+
+
+def k06_design(rows):
+    """K06: K2 calendar features + Sunday flag for Confectionery (group 4) + summer indicator for Cakes (group 5).
+
+    Sunday flag for Confectionery: Sundays show +57% sales increase vs. the weekday mean.
+    Summer indicator for Cakes: June-August shows higher sales (annual seasonality not captured by month dummies).
+    """
+    calendar = calendar_features(rows, load_holidays(), load_kiwo_dates())
+
+    # Sunday flag for Confectionery (group 4 only)
+    sunday_confectionery = pd.Series(0.0, index=rows.index)
+    is_sun = rows["Datum"].dt.dayofweek == 6  # Sunday
+    is_confectionery = rows["Warengruppe"] == 4
+    sunday_confectionery = (is_sun & is_confectionery).astype(float)
+
+    # Summer indicator for Cakes (group 5 only): June, July, August
+    summer_cakes = pd.Series(0.0, index=rows.index)
+    is_summer = rows["Datum"].dt.month.isin([6, 7, 8])
+    is_cakes = rows["Warengruppe"] == 5
+    summer_cakes = (is_summer & is_cakes).astype(float)
+
+    # Combine with calendar features and add the group-specific features as pooled
+    pooled = pd.DataFrame(index=rows.index)
+    pooled["sunday_confectionery"] = sunday_confectionery
+    pooled["summer_cakes"] = summer_cakes
+
+    return design(rows, calendar, pooled=pooled)

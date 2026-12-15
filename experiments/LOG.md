@@ -2,6 +2,28 @@
 
 One entry per run that counts. Never delete entries; mark superseded ones.
 
+## 2026-12-14: Kaggle card K06 Sunday flag for Confectionery and summer indicator for Cakes
+**Change vs. previous best:** K2 with two pooled features: Sunday flag for Confectionery (group 4, Warengruppe = 4) and summer indicator for Cakes (group 5, June–August; `sunday_confectionery`, `summer_cakes`; [card](../issues/K06-confectionery-cakes.md), [notebook](../2_BaselineModel/cardK06_confectionery_cakes.ipynb)).
+**Data / features:** dry run fitted on sales up to 2017-07-31, forecast for all 1,841 validation rows; submission fitted on all sales up to 2018-07-31. Pooled features added to the K2 design matrix: `sunday_confectionery` flags Sundays when Warengruppe = 4; `summer_cakes` flags June, July, August when Warengruppe = 5.
+**Config / seed(s):** OLS (statsmodels), deterministic; 136 coefficients (K2: 134).
+**Validation result (dry run):** **MAPE over all rows 18.10 %** (K2: 18.11 %, difference −0.01 points); training 16.8 %. Adjusted R² 0.8950 (K2: 0.8951).
+**By segment (MAPE, K2 → K06):** Bread 19.0 → 18.97 · Rolls 11.8 → 11.78 · Croissants 19.0 → 19.00 · Confectionery 22.7 → 22.69 · Cakes 13.5 → 13.54 · Seasonal bread 47.0 → 46.97. The negligible overall change reflects that K2's group × weekday and group × month interactions already capture most of these patterns.
+**Kaggle public leaderboard:** not uploaded (file `external_data/submissions/cardK06_confectionery_cakes.csv`, local only).
+**Checks:** all passing (7), including `checks/test_cardK06_confectionery_cakes.py` (Sunday flag and summer indicator features verified).
+**Verdict:** reject (no meaningful improvement; the −0.01 point change is within rounding to 0.0 and K2 already encodes weekday and month interactions per group).
+**Commit:** --
+
+## 2026-12-14: Kaggle card K05 two-month-lagged bread and cereals inflation
+**Change vs. previous best:** K2 with an additional feature: two-month-lagged bread and cereals inflation from Eurostat HICP ([card](../issues/K05-inflation.md), [notebook](../2_BaselineModel/cardK05_inflation.ipynb), [data source](../0_DataPreparation/inflation_germany_monthly.csv)).
+**Data / features:** `0_DataPreparation/inflation_germany_monthly.csv` (hicp_bread_cereals, inflation_bread_cereals_pct, 01.2012–07.2019); feature = inflation_bread_cereals_pct lagged two months; [card](../issues/K05-inflation.md), [notebook](../2_BaselineModel/cardK05_inflation.ipynb). Dry run fitted on sales up to 2017-07-31, forecast for all 1,841 validation rows; submission fitted on all sales up to 2018-07-31.
+**Config / seed(s):** OLS (statsmodels), deterministic; 135 coefficients (K2: 134).
+**Validation result (dry run):** **MAPE over all rows 21.15 %** (K2: 18.11 %); training 20.2 %. Adjusted R² 0.8920 (K2: 0.8951).
+**By segment (MAPE, K2 → K05):** Bread 19.0 → 22.93 · Rolls 11.8 → 15.56 · Croissants 19.0 → 23.79 · Confectionery 22.7 → 22.03 · Cakes 13.5 → 17.45 · Seasonal bread 47.0 → 46.48. Adding the inflation feature makes all groups except Cakes and Confectionery worse.
+**Kaggle public leaderboard:** not uploaded (file `external_data/submissions/cardK05_inflation.csv`, local only).
+**Checks:** all passing (8), including `checks/test_cardK05_inflation.py` (inflation lag verified, no look-ahead leakage).
+**Verdict:** reject (worse than K2; the two-month-lagged bread and cereals inflation feature does not improve forecast accuracy and raises MAPE by +3.04 points).
+**Commit:** --
+
 ## 2026-12-13: Kaggle card K4 seasonal bread season profile
 **Change vs. previous best:** K3 with the month replaced, for seasonal bread only, by weeks until 24 December and weeks since the season start ([card](../issues/K04-seasonal-bread-profile.md), [notebook](../2_BaselineModel/cardK04_seasonal_bread_profile.ipynb)).
 **Data / features:** season start = first seasonal bread row in the rows to forecast (validation: 30.10.2017; Kaggle: 01.11.2018 from `test.csv`); the offer schedule, not turnover.

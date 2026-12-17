@@ -2,6 +2,18 @@
 
 One entry per run that counts. Never delete entries; mark superseded ones.
 
+## 2026-12-17: Kaggle card K07 smooth model, trees, neural network and performance floor
+**Change vs. previous best:** new model family instead of K2–K6: smooth model with known special days and the level of the last 12 months instead of a trend line, plus trees and a neural network, averaged ([card](../issues/K07-smooth-model-and-ensemble.md), [notebook](../3_Model/cardK07_smooth_model_and_ensemble.ipynb), code `3_Model/rocket.py`).
+**Data / features:** calendar, Kiel Week, open days, weather of the day before, school holidays (provisional, D6). Forecasts use sales before the forecast year only.
+**Config / seed(s):** network: 2 × 32 units, dropout 0.1, Adam 0.002, seeds 0–4 (Kaggle files 0–9), epochs chosen on the last known year. Also tried, 3 seeds, before the level corrections: 96 units (18.8 % over three years); 32 units was better in each year; 256 units and a slower learning rate were worse where finished (the slow variant was stopped early). Boosted trees and a Gaussian process gave no further gain.
+**Validation result (three backtest years):** **MAPE over all rows: ensemble 16.47 %**, smooth 16.95 %, network 17.10 %, trees 17.47 % (K2 19.05 %, K1 23.94 %). On 2017/18 alone, the usual dry run: ensemble 16.15 %, smooth 16.76 % (K4 17.85 %). Ensemble vs. K2: −2.6 points, 95 % range −3.1 to −2.0.
+**By segment (ensemble, three years):** Bread 18.8 · Rolls 10.0 · Croissants 16.8 · Confectionery 21.0 · Cakes 12.7 · Seasonal bread 37.4.
+**Floor:** about 14.7 % even with forbidden knowledge of the test year (estimate).
+**Kaggle public leaderboard:** not uploaded. Known scores: K2 0.22555, K3 0.22091, K4 0.21765, K05 0.22133, K06 0.22561, all worse than K1 (0.19512).
+**Checks:** K07 checks passing. `test_cardK05_inflation.py::test_submission_matches_template` fails on laptops without Maria's local K05 file.
+**Verdict:** proposed for adoption, team to decide. The design was chosen on these three years, so the score is somewhat optimistic; see the limits on the card.
+**Commit:** see git history ("Kaggle card K07")
+
 ## 2026-12-14: Kaggle card K06 Sunday flag for Confectionery and summer indicator for Cakes
 **Change vs. previous best:** K2 with two pooled features: Sunday flag for Confectionery (group 4, Warengruppe = 4) and summer indicator for Cakes (group 5, June–August; `sunday_confectionery`, `summer_cakes`; [card](../issues/K06-confectionery-cakes.md), [notebook](../2_BaselineModel/cardK06_confectionery_cakes.ipynb)).
 **Data / features:** dry run fitted on sales up to 2017-07-31, forecast for all 1,841 validation rows; submission fitted on all sales up to 2018-07-31. Pooled features added to the K2 design matrix: `sunday_confectionery` flags Sundays when Warengruppe = 4; `summer_cakes` flags June, July, August when Warengruppe = 5.

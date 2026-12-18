@@ -9,7 +9,7 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Validation result (three backtest years):** **MAPE over all rows: ensemble 16.47 %**, smooth 16.95 %, network 17.10 %, trees 17.47 % (K2 19.05 %, K1 23.94 %). On 2017/18 alone, the usual dry run: ensemble 16.15 %, smooth 16.76 % (K4 17.85 %). Ensemble vs. K2: −2.6 points, 95 % range −3.1 to −2.0.
 **By segment (ensemble, three years):** Bread 18.8 · Rolls 10.0 · Croissants 16.8 · Confectionery 21.0 · Cakes 12.7 · Seasonal bread 37.4.
 **Floor:** about 14.7 % even with forbidden knowledge of the test year (estimate).
-**Kaggle public leaderboard:** `cardK07a_smooth.csv` (smooth model) **0.17620**, rank 1 on 2026-12-18 (public part = about 21 % of the test rows). The ensemble file is not uploaded yet. Earlier scores: K2 0.22555, K3 0.22091, K4 0.21765, K05 0.22133, K06 0.22561, all worse than K1 (0.19512).
+**Kaggle public leaderboard:** `cardK07a_smooth.csv` (smooth model) **0.17620**, rank 1 on 2026-12-18 (public part = about 21 % of the test rows). Ensemble (`cardK07b_ensemble.csv`): **0.16932** on 2026-12-18. Earlier scores: K2 0.22555, K3 0.22091, K4 0.21765, K05 0.22133, K06 0.22561, all worse than K1 (0.19512).
 **Checks:** K07 checks passing. `test_cardK05_inflation.py::test_submission_matches_template` fails on laptops without Maria's local K05 file.
 **Verdict:** proposed for adoption, team to decide. The design was chosen on these three years, so the score is somewhat optimistic; see the limits on the card.
 **Commit:** see git history ("Kaggle card K07")

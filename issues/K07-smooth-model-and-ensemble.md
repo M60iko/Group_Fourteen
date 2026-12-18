@@ -32,7 +32,7 @@ Three backtest years (1 August – 31 July: 2015/16, 2016/17, 2017/18), each for
 - **The design was chosen while looking at these three years**, so 16.5 % is somewhat optimistic. On eight other start dates (at least 1.5 years of training) the smooth model with both corrections had 18.0 %, K2 20.9 %.
 - **The 180-day rule is not proven.** It helps a lot in 2015/16 and is neutral on the other start dates. The MAPE correction helped on 12 of 13 start dates.
 - **Public scores so far:** K1 0.19512, K2 0.22555, K3 0.22091, K4 0.21765, K05 0.22133, K06 0.22561. The dry run ranked these the other way round. The likely reason is that turnover in the test year is higher than the trend suggests. Before uploading we estimated 19 – 20.5 % for K07.
-- **Kaggle public score (2026-12-18):** smooth model (`cardK07a_smooth.csv`) **0.17620**, rank 1. The public part covers about 21 % of the test rows. In a simulation on the backtest years, a random 21 % part varied by about ±1.5 points and the other 79 % by about ±0.4 points, so the final score may differ. The ensemble file is not uploaded yet.
+- **Kaggle public score (2026-12-18):** smooth model (`cardK07a_smooth.csv`) **0.17620**, rank 1. The public part covers about 21 % of the test rows. In a simulation on the backtest years, a random 21 % part varied by about ±1.5 points and the other 79 % by about ±0.4 points, so the final score may differ. Ensemble (`cardK07b_ensemble.csv`): **0.16932** on 2026-12-18.
 - Same-day weather (file c) brings no gain, so the team rule "weather of the day before" costs nothing.
 
 ## Open for the team

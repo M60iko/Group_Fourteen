@@ -90,7 +90,7 @@
   - [K2 calendar regression](issues/K02-calendar-regression.md), [K3 + weather × product group](issues/K03-weather-by-group.md), [K4 seasonal bread season profile](issues/K04-seasonal-bread-profile.md): done 2026-12-13 (dry run 18.11 / 17.99 / 17.85 %).
   - [K05 + inflation](issues/K05-inflation.md): done 2026-12-14. Two-month-lagged bread and cereals inflation; **MAPE 21.15 %** (worse than K2, rejected).
   - [K06 + Sunday/summer features](issues/K06-confectionery-cakes.md): done 2026-12-14. Sunday flag for Confectionery, summer indicator for Cakes; **MAPE 18.10 %** (negligible −0.01 point vs. K2, rejected).
-  - [K07 smooth model and ensemble](issues/K07-smooth-model-and-ensemble.md): run 2026-12-17, **proposed, not yet adopted**. Three backtest years: ensemble 16.5 %, smooth model 17.0 %, K2 19.1 %; estimated floor about 14.7 %. Kaggle public score of the smooth model: 0.17620 (rank 1, 2026-12-18).
+  - [K07 smooth model and ensemble](issues/K07-smooth-model-and-ensemble.md): run 2026-12-17, **proposed, not yet adopted**. Three backtest years: ensemble 16.5 %, smooth model 17.0 %, K2 19.1 %; estimated floor about 14.7 %. Kaggle public score of the smooth model 0.17620, ensemble 0.16932 (2026-12-18).
 - **Best so far:** next-day track: card 1 (22.0 %); Kaggle track: K4 (17.85 %, dry run; K3 17.99 %, K2 18.11 %, K06 18.10 %, K05 21.15 %, K1 22.04 % with public score 0.19512).
 
 ### 10. Findings 🤖
